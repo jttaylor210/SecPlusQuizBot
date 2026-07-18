@@ -1,0 +1,21 @@
+{
+  "name": "bita-secplus-bot",
+  "version": "1.0.0",
+  "description": "Black IT Academy Security+ (SY0-701) Discord quiz bot — practice, duels, study buddies",
+  "main": "src/index.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node src/index.js",
+    "register": "node src/register-commands.js",
+    "dev": "node --watch src/index.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": ["discord", "security+", "comptia", "bita"],
+  "license": "MIT",
+  "dependencies": {
+    "discord.js": "^14.18.0",
+    "dotenv": "^16.4.7"
+  }
+}
