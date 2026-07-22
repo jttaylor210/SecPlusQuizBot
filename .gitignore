@@ -6,3 +6,4 @@ node_modules/
 data/bot.db
 data/store.json
 data/store.json.tmp
+docs/INVITE_URL.txt

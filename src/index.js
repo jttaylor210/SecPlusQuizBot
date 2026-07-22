@@ -27,7 +27,7 @@ const client = new Client({
 
 client.once(Events.ClientReady, (c) => {
   console.log(`BITA Sec+ bot online as ${c.user.tag}`);
-  c.user.setActivity('Sec+ | /secplus start', { type: 3 });
+  c.user.setActivity('Sec+ v1 | /secplus start', { type: 3 });
 });
 
 client.on(Events.InteractionCreate, async (interaction) => {

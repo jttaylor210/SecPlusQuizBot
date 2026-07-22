@@ -7,6 +7,7 @@
   "scripts": {
     "start": "node src/index.js",
     "register": "node src/register-commands.js",
+    "launch": "node scripts/community-launch.js",
     "dev": "node --watch src/index.js"
   },
   "engines": {

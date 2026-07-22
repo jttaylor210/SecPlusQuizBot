@@ -77,15 +77,18 @@ npm start
 
 The bot process must stay running; Railway (or Fly/VPS) keeps it online when your laptop is closed.
 
-## Soft-launch checklist (BITA)
+## Community launch (v1 → real BITA Discord)
 
-- [ ] Bot tested on a private server  
-- [ ] Invited to BITA Discord  
-- [ ] Channels `#secplus-quiz`, `#secplus-study` exist; pin: “Use `/secplus start` to practice”  
-- [ ] Milestone roles created; bot role ranked above them  
-- [ ] Slash commands visible (`/secplus`)  
-- [ ] Announce in community: practice → duel a friend → share a win in `#wins`  
-- [ ] Optional: weekly “Sec+ Sunday” reminder to run a 5-question session  
+Full playbook with announce/feedback copy: **[docs/COMMUNITY_LAUNCH.md](docs/COMMUNITY_LAUNCH.md)**
+
+```bash
+# 1. Set GUILD_ID to BITA server ID in .env (not the test server)
+# 2. Prep guild: register /secplus, channels, roles, pin
+npm run launch
+
+# 3. Deploy on Railway with the same env vars, then stop local npm start
+# 4. Trusted UAT → soft announce (copy in COMMUNITY_LAUNCH.md)
+```  
 
 ## Question bank
 
