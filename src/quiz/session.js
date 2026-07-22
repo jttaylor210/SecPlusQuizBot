@@ -166,6 +166,38 @@ async function handleAnswerInteraction(interaction, guild) {
     .setDescription(q.explanation || 'No explanation available.')
     .setFooter({ text: DISCLAIMER });
 
+  const isLast = qIndex >= session.questions.length - 1;
+
+  if (guild) {
+    await maybeAssignMilestoneRoles(guild, interaction.member || interaction.user, stats);
+  }
+
+  if (isLast) {
+    session.index = session.questions.length;
+
+    const study = process.env.STUDY_CHANNEL || '#secplus-study';
+    const wins = process.env.WINS_CHANNEL || '#wins';
+    const total = session.questions.length;
+    const pct = total ? Math.round((session.correct / total) * 100) : 0;
+    const summary = new EmbedBuilder()
+      .setColor(0x4493f8)
+      .setTitle(session.mode === 'duel' ? '⚔️ Duel round complete' : '🏁 Session complete')
+      .setDescription(
+        `**${session.correct}/${total}** correct (${pct}%)\n\n${randomTip()}\n\n💬 ${randomCta(study, wins)}\n\n⬇️ **Tap Send feedback** (opens a form — no slash command needed).`
+      )
+      .setFooter({ text: DISCLAIMER });
+
+    // Put the feedback button on THIS message so it is not buried in a second ephemeral
+    await interaction.update({
+      embeds: [buildQuestionEmbed(session, qIndex), explainEmbed, summary],
+      components: [buildFeedbackButton(session.userId)],
+    });
+
+    await finalizeDuelIfNeeded(interaction, session);
+    deleteSession(session.id);
+    return true;
+  }
+
   // Disable buttons on the original message
   await interaction.update({
     embeds: [buildQuestionEmbed(session, qIndex), explainEmbed],
@@ -174,25 +206,50 @@ async function handleAnswerInteraction(interaction, guild) {
 
   session.index += 1;
 
-  if (guild) {
-    await maybeAssignMilestoneRoles(guild, interaction.member || interaction.user, stats);
-  }
-
-  if (session.index >= session.questions.length) {
-    await finishSession(interaction, session);
-  } else {
-    const nextEmbed = buildQuestionEmbed(session, session.index);
-    await interaction.followUp({
-      embeds: [nextEmbed],
-      components: [buildAnswerButtons(sid, session.index)],
-      ephemeral: session.private !== false,
-    });
-  }
+  const nextEmbed = buildQuestionEmbed(session, session.index);
+  await interaction.followUp({
+    embeds: [nextEmbed],
+    components: [buildAnswerButtons(sid, session.index)],
+    ephemeral: session.private !== false,
+  });
 
   return true;
 }
 
+async function finalizeDuelIfNeeded(interaction, session) {
+  if (session.mode !== 'duel') return;
+
+  const { updateDuelScore, finishDuelIfComplete } = require('../db');
+  updateDuelScore(session.duelId, session.duelRole, session.correct);
+  const duel = finishDuelIfComplete(session.duelId);
+  if (!duel || duel.status !== 'finished') return;
+
+  let winnerText;
+  if (duel.challenger_score > duel.opponent_score) {
+    winnerText = `<@${duel.challenger_id}> wins ${duel.challenger_score}–${duel.opponent_score}!`;
+  } else if (duel.opponent_score > duel.challenger_score) {
+    winnerText = `<@${duel.opponent_id}> wins ${duel.opponent_score}–${duel.challenger_score}!`;
+  } else {
+    winnerText = `It's a tie at ${duel.challenger_score}–${duel.opponent_score}!`;
+  }
+
+  const channel = await interaction.client.channels.fetch(duel.channel_id).catch(() => null);
+  if (channel) {
+    await channel.send({
+      embeds: [
+        new EmbedBuilder()
+          .setColor(0xff9900)
+          .setTitle('⚔️ Sec+ Duel Results')
+          .setDescription(
+            `${winnerText}\n\nChallenger: **${duel.challenger_score}** | Opponent: **${duel.opponent_score}**\n\nRematch with \`/secplus duel\`!`
+          ),
+      ],
+    });
+  }
+}
+
 async function finishSession(interaction, session) {
+  // Kept for compatibility; last-question path now embeds the feedback button in-update.
   const study = process.env.STUDY_CHANNEL || '#secplus-study';
   const wins = process.env.WINS_CHANNEL || '#wins';
   const total = session.questions.length;
@@ -202,7 +259,7 @@ async function finishSession(interaction, session) {
     .setColor(0x4493f8)
     .setTitle(session.mode === 'duel' ? '⚔️ Duel round complete' : '🏁 Session complete')
     .setDescription(
-      `**${session.correct}/${total}** correct (${pct}%)\n\n${randomTip()}\n\n💬 ${randomCta(study, wins)}\n\n**Got 30 seconds?** Tap **Send feedback** below — no typing a command.`
+      `**${session.correct}/${total}** correct (${pct}%)\n\n${randomTip()}\n\n💬 ${randomCta(study, wins)}\n\n⬇️ **Tap Send feedback** below.`
     )
     .setFooter({ text: DISCLAIMER });
 
@@ -212,41 +269,8 @@ async function finishSession(interaction, session) {
     ephemeral: session.private !== false,
   };
 
-  if (session.mode === 'duel') {
-    const { updateDuelScore, finishDuelIfComplete } = require('../db');
-    updateDuelScore(session.duelId, session.duelRole, session.correct);
-    const duel = finishDuelIfComplete(session.duelId);
-
-    await interaction.followUp(payload);
-
-    if (duel && duel.status === 'finished') {
-      let winnerText;
-      if (duel.challenger_score > duel.opponent_score) {
-        winnerText = `<@${duel.challenger_id}> wins ${duel.challenger_score}–${duel.opponent_score}!`;
-      } else if (duel.opponent_score > duel.challenger_score) {
-        winnerText = `<@${duel.opponent_id}> wins ${duel.opponent_score}–${duel.challenger_score}!`;
-      } else {
-        winnerText = `It's a tie at ${duel.challenger_score}–${duel.opponent_score}!`;
-      }
-
-      const channel = await interaction.client.channels.fetch(duel.channel_id).catch(() => null);
-      if (channel) {
-        await channel.send({
-          embeds: [
-            new EmbedBuilder()
-              .setColor(0xff9900)
-              .setTitle('⚔️ Sec+ Duel Results')
-              .setDescription(
-                `${winnerText}\n\nChallenger: **${duel.challenger_score}** | Opponent: **${duel.opponent_score}**\n\nRematch with \`/secplus duel\`!`
-              ),
-          ],
-        });
-      }
-    }
-  } else {
-    await interaction.followUp(payload);
-  }
-
+  await interaction.followUp(payload);
+  await finalizeDuelIfNeeded(interaction, session);
   deleteSession(session.id);
 }
 

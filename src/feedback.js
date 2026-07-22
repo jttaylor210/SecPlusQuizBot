@@ -76,7 +76,8 @@ function buildFeedbackButton(userId) {
     new ButtonBuilder()
       .setCustomId(`feedback:open:${userId}`)
       .setLabel('Send feedback')
-      .setStyle(ButtonStyle.Secondary)
+      .setEmoji('💬')
+      .setStyle(ButtonStyle.Primary)
   );
 }
 
