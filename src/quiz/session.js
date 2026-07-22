@@ -5,10 +5,11 @@ const {
   ButtonStyle,
 } = require('discord.js');
 const { domainLabel, DOMAINS } = require('./domains');
-const { pickSessionQuestions, getById } = require('./questions');
+const { pickSessionQuestions, getPreparedById } = require('./questions');
 const { recordAnswer } = require('../db');
 const { randomTip, randomCta } = require('./tips');
 const { maybeAssignMilestoneRoles } = require('../roles');
+const { buildFeedbackButton } = require('../feedback');
 
 /** In-memory active sessions: sessionId -> session state */
 const sessions = new Map();
@@ -83,7 +84,9 @@ function createSoloSession(userId, username, count, domain) {
 }
 
 function createDuelSession(userId, username, duelId, role, questionIds) {
-  const questions = questionIds.map((id) => getById(id)).filter(Boolean);
+  const questions = questionIds
+    .map((id) => getPreparedById(id, `duel:${duelId}:${id}`))
+    .filter(Boolean);
   if (questions.length === 0) return null;
 
   const sid = sessionId();
@@ -199,11 +202,15 @@ async function finishSession(interaction, session) {
     .setColor(0x4493f8)
     .setTitle(session.mode === 'duel' ? '⚔️ Duel round complete' : '🏁 Session complete')
     .setDescription(
-      `**${session.correct}/${total}** correct (${pct}%)\n\n${randomTip()}\n\n💬 ${randomCta(study, wins)}`
+      `**${session.correct}/${total}** correct (${pct}%)\n\n${randomTip()}\n\n💬 ${randomCta(study, wins)}\n\n**Got 30 seconds?** Tap **Send feedback** below — no typing a command.`
     )
     .setFooter({ text: DISCLAIMER });
 
-  const payload = { embeds: [summary], ephemeral: session.private !== false };
+  const payload = {
+    embeds: [summary],
+    components: [buildFeedbackButton(session.userId)],
+    ephemeral: session.private !== false,
+  };
 
   if (session.mode === 'duel') {
     const { updateDuelScore, finishDuelIfComplete } = require('../db');

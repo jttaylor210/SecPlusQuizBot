@@ -12,6 +12,9 @@ Black IT Academy’s Discord bot for **CompTIA Security+ (SY0-701)** practice. M
 | `/secplus leaderboard` | Weekly or all-time standings |
 | `/secplus studybuddy` | Pair with another Sec+ learner |
 | `/secplus weakspots` | Weakest domain + what to review |
+| `/secplus feedback` | Opens feedback form (also appears as a button after each quiz) |
+| `/secplus feedback-list` | Staff: list feedback |
+| `/secplus feedback-status` | Staff: mark feedback triaged/done |
 
 Milestone roles (create in Discord; bot assigns when earned):
 
@@ -92,9 +95,20 @@ npm run launch
 
 ## Question bank
 
-- `data/questions.json` — **96** original educational items across SY0-701 domains (weighted toward Operations & Threats at runtime).  
+- `data/questions.json` — **110** scenario-style SY0-701 practice items (exam-weighted at runtime).  
+- `data/objectives.json` — numbered SY0-701 objectives mapped from CompTIA’s public outline (titles + short topic hints).  
+- Each question has `objectiveId` (e.g. `4.8`) aligned to that outline.  
+- Choices are **shuffled at quiz time** so the correct letter is not predictable.  
 - Scores and streaks persist in `data/store.json` (created automatically; not committed).  
-- Unofficial study aid — not CompTIA exam content. Members should still use official objectives and ethical study materials.
+- Unofficial study aid — not CompTIA exam content. Always verify against the [official SY0-701 objectives PDF](https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf).
+
+```bash
+npm run check-bank   # letter bias + valid objectiveId
+npm run coverage     # writes docs/OBJECTIVE_COVERAGE.md (gaps for mentors)
+```
+
+**Mentor workflow:** open [docs/OBJECTIVE_COVERAGE.md](docs/OBJECTIVE_COVERAGE.md) → pick a thin/uncovered ID → add a scenario question with matching `objectiveId` → re-run `coverage` / `check-bank`.
+
 
 ## Project layout
 
@@ -108,6 +122,8 @@ bita-secplus-bot/
     commands/secplus.js   # /secplus subcommands
     quiz/                 # domains, bank loader, sessions, tips
   data/questions.json
+  data/objectives.json
+  docs/OBJECTIVE_COVERAGE.md
   package.json
   .env.example
 ```

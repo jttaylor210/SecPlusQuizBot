@@ -39,9 +39,20 @@ client.on(Events.InteractionCreate, async (interaction) => {
       return;
     }
 
+    if (interaction.isModalSubmit()) {
+      if (interaction.customId.startsWith('feedback:modal:')) {
+        await secplus.handleFeedbackModal(interaction);
+      }
+      return;
+    }
+
     if (interaction.isButton()) {
       if (interaction.customId.startsWith('quiz:')) {
         await handleAnswerInteraction(interaction, interaction.guild);
+        return;
+      }
+      if (interaction.customId.startsWith('feedback:open:')) {
+        await secplus.handleFeedbackButton(interaction);
         return;
       }
       if (

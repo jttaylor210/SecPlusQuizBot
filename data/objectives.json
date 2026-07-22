@@ -1,0 +1,184 @@
+{
+  "exam": "SY0-701",
+  "version": "5.0",
+  "source": "CompTIA Security+ Exam Objectives (public PDF)",
+  "sourceUrl": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf",
+  "disclaimer": "Unofficial study mapping for Black IT Academy. Objective titles follow the public CompTIA outline; topic hints are short paraphrases for authors — not a full redistribution of CompTIA materials. Always verify against the official PDF.",
+  "domains": [
+    {
+      "id": "1.0",
+      "name": "General Security Concepts",
+      "weightPercent": 12,
+      "objectives": [
+        {
+          "id": "1.1",
+          "title": "Compare and contrast various types of security controls",
+          "topics": ["control categories", "control types", "preventive detective corrective compensating directive"]
+        },
+        {
+          "id": "1.2",
+          "title": "Summarize fundamental security concepts",
+          "topics": ["CIA", "AAA", "Zero Trust", "physical security", "deception technology", "gap analysis", "non-repudiation"]
+        },
+        {
+          "id": "1.3",
+          "title": "Explain the importance of change management processes and the impact to security",
+          "topics": ["approval", "impact analysis", "backout plan", "documentation", "version control"]
+        },
+        {
+          "id": "1.4",
+          "title": "Explain the importance of using appropriate cryptographic solutions",
+          "topics": ["PKI", "encryption", "hashing", "salting", "digital signatures", "certificates", "TPM HSM"]
+        }
+      ]
+    },
+    {
+      "id": "2.0",
+      "name": "Threats, Vulnerabilities, and Mitigations",
+      "weightPercent": 22,
+      "objectives": [
+        {
+          "id": "2.1",
+          "title": "Compare and contrast common threat actors and motivations",
+          "topics": ["nation-state", "hacktivist", "insider", "organized crime", "motivations"]
+        },
+        {
+          "id": "2.2",
+          "title": "Explain common threat vectors and attack surfaces",
+          "topics": ["phishing", "social engineering", "supply chain", "unsecure networks", "default credentials"]
+        },
+        {
+          "id": "2.3",
+          "title": "Explain various types of vulnerabilities",
+          "topics": ["application", "OS", "cloud", "misconfiguration", "zero-day", "supply chain"]
+        },
+        {
+          "id": "2.4",
+          "title": "Given a scenario, analyze indicators of malicious activity",
+          "topics": ["malware", "network attacks", "password attacks", "application attacks", "indicators"]
+        },
+        {
+          "id": "2.5",
+          "title": "Explain the purpose of mitigation techniques used to secure the enterprise",
+          "topics": ["segmentation", "hardening", "patching", "isolation", "allow listing", "least privilege"]
+        }
+      ]
+    },
+    {
+      "id": "3.0",
+      "name": "Security Architecture",
+      "weightPercent": 18,
+      "objectives": [
+        {
+          "id": "3.1",
+          "title": "Compare and contrast security implications of different architecture models",
+          "topics": ["cloud", "virtualization", "IoT ICS", "shared responsibility", "microservices"]
+        },
+        {
+          "id": "3.2",
+          "title": "Given a scenario, apply security principles to secure enterprise infrastructure",
+          "topics": ["security zones", "firewalls", "IDS IPS", "VPN", "port security", "NAC"]
+        },
+        {
+          "id": "3.3",
+          "title": "Compare and contrast concepts and strategies to protect data",
+          "topics": ["classification", "encryption", "tokenization", "data states", "DLP"]
+        },
+        {
+          "id": "3.4",
+          "title": "Explain the importance of resilience and recovery in security architecture",
+          "topics": ["high availability", "hot warm cold sites", "backups", "RTO RPO", "platform diversity"]
+        }
+      ]
+    },
+    {
+      "id": "4.0",
+      "name": "Security Operations",
+      "weightPercent": 28,
+      "objectives": [
+        {
+          "id": "4.1",
+          "title": "Given a scenario, apply common security techniques to computing resources",
+          "topics": ["hardening", "baselines", "MDM", "wireless security", "application security", "sandboxing"]
+        },
+        {
+          "id": "4.2",
+          "title": "Explain the security implications of proper hardware, software, and data asset management",
+          "topics": ["inventory", "ownership", "disposal", "sanitization", "tracking"]
+        },
+        {
+          "id": "4.3",
+          "title": "Explain various activities associated with vulnerability management",
+          "topics": ["scanning", "CVSS CVE", "prioritization", "patching", "validation"]
+        },
+        {
+          "id": "4.4",
+          "title": "Explain security alerting and monitoring concepts and tools",
+          "topics": ["SIEM", "log aggregation", "alert tuning", "SCAP", "vulnerability scanners"]
+        },
+        {
+          "id": "4.5",
+          "title": "Given a scenario, modify enterprise capabilities to enhance security",
+          "topics": ["firewall", "IDS IPS", "EDR XDR", "DNS filtering", "NAC", "DLP", "secure protocols"]
+        },
+        {
+          "id": "4.6",
+          "title": "Given a scenario, implement and maintain identity and access management",
+          "topics": ["SSO federation", "MFA", "least privilege", "JIT PAM", "provisioning", "passwordless"]
+        },
+        {
+          "id": "4.7",
+          "title": "Explain the importance of automation and orchestration related to secure operations",
+          "topics": ["SOAR", "scripting use cases", "baselines", "APIs", "guard rails"]
+        },
+        {
+          "id": "4.8",
+          "title": "Explain appropriate incident response activities",
+          "topics": ["IR process", "containment", "forensics", "tabletop", "threat hunting", "lessons learned"]
+        },
+        {
+          "id": "4.9",
+          "title": "Given a scenario, use data sources to support an investigation",
+          "topics": ["log data", "packet captures", "dashboards", "vulnerability scans", "metadata"]
+        }
+      ]
+    },
+    {
+      "id": "5.0",
+      "name": "Security Program Management and Oversight",
+      "weightPercent": 20,
+      "objectives": [
+        {
+          "id": "5.1",
+          "title": "Summarize elements of effective security governance",
+          "topics": ["policies standards procedures", "roles", "governance structures", "external considerations"]
+        },
+        {
+          "id": "5.2",
+          "title": "Explain elements of the risk management process",
+          "topics": ["risk assessment", "qualitative quantitative", "risk register", "RTO RPO", "transfer accept mitigate"]
+        },
+        {
+          "id": "5.3",
+          "title": "Explain the processes associated with third-party risk assessment and management",
+          "topics": ["vendor due diligence", "SLA", "right to audit", "supply chain", "agreements"]
+        },
+        {
+          "id": "5.4",
+          "title": "Summarize elements of effective security compliance",
+          "topics": ["compliance monitoring", "privacy", "non-compliance consequences", "reporting"]
+        },
+        {
+          "id": "5.5",
+          "title": "Explain types and purposes of audits and assessments",
+          "topics": ["internal external audit", "penetration testing", "attestation", "self-assessment"]
+        },
+        {
+          "id": "5.6",
+          "title": "Given a scenario, implement security awareness practices",
+          "topics": ["phishing campaigns", "user training", "reporting", "anomalous behavior"]
+        }
+      ]
+    }
+  ]
+}

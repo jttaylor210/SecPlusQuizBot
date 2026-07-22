@@ -8,6 +8,8 @@
     "start": "node src/index.js",
     "register": "node src/register-commands.js",
     "launch": "node scripts/community-launch.js",
+    "check-bank": "node scripts/check-bank.js",
+    "coverage": "node scripts/coverage-report.js",
     "dev": "node --watch src/index.js"
   },
   "engines": {

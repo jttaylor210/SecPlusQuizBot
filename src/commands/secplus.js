@@ -22,6 +22,13 @@ const {
   ensureUser,
 } = require('../db');
 const { weakestDomain, weakspotAdvice } = require('../roles');
+const {
+  buildFeedbackModal,
+  submitFeedback,
+  listFeedback,
+  setFeedbackStatus,
+  isFeedbackAdmin,
+} = require('../feedback');
 
 const domainChoices = [
   { name: 'Mixed (exam-weighted)', value: 'mixed' },
@@ -110,6 +117,47 @@ const data = new SlashCommandBuilder()
   )
   .addSubcommand((sub) =>
     sub.setName('weakspots').setDescription('See your weakest domain and what to review')
+  )
+  .addSubcommand((sub) =>
+    sub
+      .setName('feedback')
+      .setDescription('Send feedback on the Sec+ quiz bot (opens a form)')
+  )
+  .addSubcommand((sub) =>
+    sub
+      .setName('feedback-list')
+      .setDescription('Staff: list recent feedback items')
+      .addStringOption((opt) =>
+        opt
+          .setName('status')
+          .setDescription('Filter by status')
+          .addChoices(
+            { name: 'New', value: 'new' },
+            { name: 'Triaged', value: 'triaged' },
+            { name: 'Done', value: 'done' },
+            { name: 'All', value: 'all' }
+          )
+          .setRequired(false)
+      )
+  )
+  .addSubcommand((sub) =>
+    sub
+      .setName('feedback-status')
+      .setDescription('Staff: update a feedback item status')
+      .addIntegerOption((opt) =>
+        opt.setName('id').setDescription('Feedback ID').setRequired(true)
+      )
+      .addStringOption((opt) =>
+        opt
+          .setName('status')
+          .setDescription('New status')
+          .addChoices(
+            { name: 'New', value: 'new' },
+            { name: 'Triaged', value: 'triaged' },
+            { name: 'Done', value: 'done' }
+          )
+          .setRequired(true)
+      )
   );
 
 async function execute(interaction) {
@@ -128,6 +176,12 @@ async function execute(interaction) {
       return handleStudyBuddy(interaction);
     case 'weakspots':
       return handleWeakspots(interaction);
+    case 'feedback':
+      return handleFeedbackCommand(interaction);
+    case 'feedback-list':
+      return handleFeedbackList(interaction);
+    case 'feedback-status':
+      return handleFeedbackStatus(interaction);
     default:
       return interaction.reply({ content: 'Unknown subcommand.', ephemeral: true });
   }
@@ -480,8 +534,99 @@ async function handleDuelButton(interaction) {
   return false;
 }
 
+async function handleFeedbackCommand(interaction) {
+  return interaction.showModal(buildFeedbackModal(interaction.user.id));
+}
+
+async function handleFeedbackList(interaction) {
+  if (!isFeedbackAdmin(interaction.member)) {
+    return interaction.reply({
+      content: 'Staff only (Manage Server or Sec+ Bot Admin role).',
+      ephemeral: true,
+    });
+  }
+  const status = interaction.options.getString('status') || 'new';
+  const items = listFeedback(status, 15);
+  if (items.length === 0) {
+    return interaction.reply({
+      content: `No feedback with status **${status}**.`,
+      ephemeral: true,
+    });
+  }
+  const lines = items.map(
+    (i) =>
+      `**#${i.id}** [${i.category}/${i.status}] <@${i.userId}> — ${i.message.slice(0, 120)}${i.message.length > 120 ? '…' : ''}`
+  );
+  return interaction.reply({
+    embeds: [
+      new EmbedBuilder()
+        .setColor(0x4493f8)
+        .setTitle(`Feedback (${status})`)
+        .setDescription(lines.join('\n')),
+    ],
+    ephemeral: true,
+  });
+}
+
+async function handleFeedbackStatus(interaction) {
+  if (!isFeedbackAdmin(interaction.member)) {
+    return interaction.reply({
+      content: 'Staff only (Manage Server or Sec+ Bot Admin role).',
+      ephemeral: true,
+    });
+  }
+  const id = interaction.options.getInteger('id');
+  const status = interaction.options.getString('status');
+  const item = setFeedbackStatus(id, status);
+  if (!item) {
+    return interaction.reply({ content: `Could not update feedback #${id}.`, ephemeral: true });
+  }
+  return interaction.reply({
+    content: `Updated feedback **#${item.id}** → **${item.status}**.`,
+    ephemeral: true,
+  });
+}
+
+async function handleFeedbackButton(interaction) {
+  if (!interaction.customId.startsWith('feedback:open:')) return false;
+  const userId = interaction.customId.split(':')[2];
+  if (interaction.user.id !== userId) {
+    await interaction.reply({
+      content: 'That feedback button is for the person who finished the quiz.',
+      ephemeral: true,
+    });
+    return true;
+  }
+  await interaction.showModal(buildFeedbackModal(userId, 'session-button'));
+  return true;
+}
+
+async function handleFeedbackModal(interaction) {
+  if (!interaction.customId.startsWith('feedback:modal:')) return false;
+  const parts = interaction.customId.split(':');
+  const userId = parts[2];
+  const source = parts[3] || 'slash';
+  if (interaction.user.id !== userId) {
+    await interaction.reply({ content: 'This form is not yours.', ephemeral: true });
+    return true;
+  }
+
+  const category = interaction.fields.getTextInputValue('category');
+  const message = interaction.fields.getTextInputValue('message');
+
+  const item = await submitFeedback(interaction, { category, message, source });
+
+  await interaction.reply({
+    content: `Thanks — feedback **#${item.id}** saved (${item.category}). The BITA team will review it.`,
+    ephemeral: true,
+  });
+  return true;
+}
+
 module.exports = {
   data,
   execute,
   handleDuelButton,
+  handleFeedbackButton,
+  handleFeedbackModal,
 };
