@@ -264,8 +264,64 @@ async function main() {
   );
   console.log(`Wrote ${announcePath}`);
 
+  // Soft-announce + feedback prompt for UAT (idempotent)
+  async function postOnce(channelName, marker, content) {
+    const ch = guild.channels.cache.find(
+      (c) => c.type === ChannelType.GuildText && c.name === channelName
+    );
+    if (!ch) {
+      console.log(`No #${channelName} found — skip auto-post (paste from docs/ANNOUNCE_AND_FEEDBACK.md).`);
+      return false;
+    }
+    const recent = await ch.messages.fetch({ limit: 30 }).catch(() => null);
+    if (recent && [...recent.values()].some((m) => m.author.id === client.user.id && m.content.includes(marker))) {
+      console.log(`Already posted in #${channelName} (${marker})`);
+      return true;
+    }
+    await ch.send({ content });
+    console.log(`Posted in #${channelName}`);
+    return true;
+  }
+
+  await postOnce(
+    STUDY,
+    'Sec+ bot v1 feedback',
+    [
+      '**Sec+ bot v1 feedback (this week):**',
+      '1. Any wrong / confusing questions?',
+      '2. Did duel / studybuddy feel useful?',
+      '3. Too much noise in channels?',
+      '4. What topic should we add next for job-ready Sec+?',
+      '',
+      '_Reply in thread or below — BITA admins are watching this UAT._',
+    ].join('\n')
+  );
+
+  const announceChannels = ['announcements', 'announcement', 'cybersecurity', 'cyber', 'general'];
+  let announced = false;
+  for (const name of announceChannels) {
+    const ok = await postOnce(
+      name,
+      'Sec+ practice bot is live (v1)',
+      [
+        '**Sec+ practice bot is live (v1)**',
+        'Jump into #secplus-quiz and run `/secplus start`.',
+        'Challenge someone: `/secplus duel` · Study together: `/secplus studybuddy`',
+        `This is a BITA community tool — tell us what to improve this week in #${STUDY}.`,
+      ].join('\n')
+    );
+    if (ok) {
+      announced = true;
+      break;
+    }
+  }
+  if (!announced) {
+    console.log('Could not auto soft-announce — paste community announce from docs/ANNOUNCE_AND_FEEDBACK.md');
+  }
+
   console.log('\n--- Launch prep complete ---');
-  console.log('Next: Deploy Railway (always-on), stop local bot, run trusted UAT, soft-announce.');
+  console.log('Next: Deploy Railway (always-on), stop local bot, invite 2–3 trusted members for UAT.');
+  console.log('UAT checklist: docs/ANNOUNCE_AND_FEEDBACK.md');
 
   client.destroy();
   process.exit(0);
