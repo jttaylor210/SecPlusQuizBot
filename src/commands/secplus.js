@@ -16,6 +16,7 @@ const { pickSessionQuestions } = require('../quiz/questions');
 const {
   getUserStats,
   getLeaderboard,
+  getAdminStats,
   enqueueStudyBuddy,
   leaveStudyBuddyQueue,
   createDuel,
@@ -158,6 +159,11 @@ const data = new SlashCommandBuilder()
           )
           .setRequired(true)
       )
+  )
+  .addSubcommand((sub) =>
+    sub
+      .setName('admin-stats')
+      .setDescription('Staff: usage totals and weekly unique practicers')
   );
 
 async function execute(interaction) {
@@ -182,6 +188,8 @@ async function execute(interaction) {
       return handleFeedbackList(interaction);
     case 'feedback-status':
       return handleFeedbackStatus(interaction);
+    case 'admin-stats':
+      return handleAdminStats(interaction);
     default:
       return interaction.reply({ content: 'Unknown subcommand.', ephemeral: true });
   }
@@ -585,6 +593,87 @@ async function handleFeedbackStatus(interaction) {
     content: `Updated feedback **#${item.id}** → **${item.status}**.`,
     ephemeral: true,
   });
+}
+
+async function handleAdminStats(interaction) {
+  if (!isFeedbackAdmin(interaction.member)) {
+    return interaction.reply({
+      content: 'Staff only (Manage Server or Sec+ Bot Admin role).',
+      ephemeral: true,
+    });
+  }
+
+  const s = getAdminStats();
+  const allTimePct = s.totalAsked
+    ? Math.round((s.totalCorrect / s.totalAsked) * 100)
+    : 0;
+  const weekPct = s.weekAsked ? Math.round((s.weekCorrect / s.weekAsked) * 100) : 0;
+
+  const domainLines =
+    Object.keys(s.domainTotals).length > 0
+      ? Object.keys(s.domainTotals)
+          .sort()
+          .map((dom) => {
+            const d = s.domainTotals[dom];
+            const p = d.asked ? Math.round((d.correct / d.asked) * 100) : 0;
+            return `**${domainLabel(dom)}** — ${d.asked} asked (${p}% correct)`;
+          })
+          .join('\n')
+      : '_No domain data yet_';
+
+  let feedbackLine = '_n/a_';
+  try {
+    const fs = require('fs');
+    const path = require('path');
+    const fbPath = path.join(__dirname, '..', '..', 'data', 'feedback.json');
+    if (fs.existsSync(fbPath)) {
+      const fb = JSON.parse(fs.readFileSync(fbPath, 'utf8'));
+      const items = fb.items || [];
+      const neu = items.filter((i) => i.status === 'new').length;
+      feedbackLine = `${items.length} total · **${neu}** new`;
+    } else {
+      feedbackLine = '0 (no feedback file yet)';
+    }
+  } catch {
+    feedbackLine = '_could not read feedback.json_';
+  }
+
+  const embed = new EmbedBuilder()
+    .setColor(0x1a5f4a)
+    .setTitle('BITA Sec+ usage (admin)')
+    .setDescription(`Week **${s.weekKey}** · data from this bot's \`store.json\` on the host`)
+    .addFields(
+      {
+        name: 'This week',
+        value: [
+          `**${s.weeklyUniqueUsers}** unique practicers`,
+          `**${s.weekAsked}** answers (${weekPct}% correct)`,
+          `**${s.activeToday}** active today`,
+        ].join('\n'),
+        inline: true,
+      },
+      {
+        name: 'All time',
+        value: [
+          `**${s.usersWithAnswers}** users with answers`,
+          `**${s.totalAsked}** answers (${allTimePct}% correct)`,
+          `**${s.totalUsers}** user records`,
+        ].join('\n'),
+        inline: true,
+      },
+      {
+        name: 'Social',
+        value: [
+          `Duels finished: **${s.finishedDuels}** (${s.activeDuels} in progress)`,
+          `Study buddy queue: **${s.queuedBuddies}**`,
+          `Feedback: ${feedbackLine}`,
+        ].join('\n'),
+      },
+      { name: 'Answers by domain', value: domainLines }
+    )
+    .setFooter({ text: 'Staff only · /secplus leaderboard for member-facing ranks' });
+
+  return interaction.reply({ embeds: [embed], ephemeral: true });
 }
 
 async function handleFeedbackButton(interaction) {

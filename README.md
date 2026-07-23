@@ -15,6 +15,7 @@ Black IT Academy’s Discord bot for **CompTIA Security+ (SY0-701)** practice. M
 | `/secplus feedback` | Opens feedback form (also appears as a button after each quiz) |
 | `/secplus feedback-list` | Staff: list feedback |
 | `/secplus feedback-status` | Staff: mark feedback triaged/done |
+| `/secplus admin-stats` | Staff: usage totals + weekly unique practicers |
 
 Milestone roles (create in Discord; bot assigns when earned):
 

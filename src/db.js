@@ -232,11 +232,52 @@ function finishDuelIfComplete(duelId) {
   return duel;
 }
 
+/** Aggregate usage metrics for staff (/secplus admin-stats) */
+function getAdminStats() {
+  const users = Object.values(store.users || {});
+  const activeUsers = users.filter((u) => (u.total_asked || 0) > 0);
+  const wk = weekKey();
+  const weekRows = Object.values(store.weekly_scores || {}).filter((w) => w.week_key === wk);
+  const weekAsked = weekRows.reduce((sum, w) => sum + (w.asked || 0), 0);
+  const weekCorrect = weekRows.reduce((sum, w) => sum + (w.correct || 0), 0);
+
+  const domainTotals = {};
+  for (const d of Object.values(store.domain_stats || {})) {
+    if (!domainTotals[d.domain]) domainTotals[d.domain] = { asked: 0, correct: 0 };
+    domainTotals[d.domain].asked += d.asked || 0;
+    domainTotals[d.domain].correct += d.correct || 0;
+  }
+
+  const duels = Object.values(store.duels || {});
+  const finishedDuels = duels.filter((d) => d.status === 'finished').length;
+  const activeDuels = duels.filter((d) => d.status === 'active').length;
+  const queuedBuddies = Object.keys(store.studybuddy_queue || {}).length;
+
+  const activeToday = activeUsers.filter((u) => u.last_quiz_date === isoDate()).length;
+
+  return {
+    weekKey: wk,
+    totalUsers: users.length,
+    usersWithAnswers: activeUsers.length,
+    totalAsked: activeUsers.reduce((s, u) => s + (u.total_asked || 0), 0),
+    totalCorrect: activeUsers.reduce((s, u) => s + (u.total_correct || 0), 0),
+    weeklyUniqueUsers: weekRows.length,
+    weekAsked,
+    weekCorrect,
+    activeToday,
+    finishedDuels,
+    activeDuels,
+    queuedBuddies,
+    domainTotals,
+  };
+}
+
 module.exports = {
   ensureUser,
   recordAnswer,
   getUserStats,
   getLeaderboard,
+  getAdminStats,
   enqueueStudyBuddy,
   leaveStudyBuddyQueue,
   createDuel,

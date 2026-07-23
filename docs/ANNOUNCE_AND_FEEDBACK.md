@@ -34,7 +34,7 @@ Also discuss here:
 
 - Create private `#secplus-feedback` (bot posts each submission)
 - Set `FEEDBACK_CHANNEL=#secplus-feedback` in `.env`
-- `/secplus feedback-list` / `/secplus feedback-status` (Manage Server or `Sec+ Bot Admin`)
+- `/secplus feedback-list` / `/secplus feedback-status` / `/secplus admin-stats` (Manage Server or `Sec+ Bot Admin`)
 
 ## Trusted UAT checklist
 
