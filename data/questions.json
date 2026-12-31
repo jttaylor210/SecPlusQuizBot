@@ -3,1650 +3,1650 @@
     "id": "sy0701-d1-001",
     "domain": "1.0",
     "objective": "1.1 Compare and contrast various types of security controls",
-    "stem": "A hospital cannot deploy MFA on a legacy MRI workstation that must stay online. They enable continuous camera monitoring and badge alerts for that room instead. What kind of control is the camera/badge setup?",
+    "stem": "A hospital's MRI workstation runs an operating system that can't be patched or replaced for another year. Until then, the security team moves it to its own VLAN with strict access rules. Which type of control is the VLAN?",
     "choices": [
-      "A compensating control that reduces risk when the preferred control is not feasible",
-      "A preventive technical control that replaces MFA completely",
-      "A detective honeypot designed to attract attackers",
-      "A directive control that only exists in written policy"
+      "Directive",
+      "Deterrent",
+      "Compensating",
+      "Corrective"
     ],
-    "answer": "A",
-    "explanation": "Compensating controls provide alternate risk reduction when a required control (like MFA) cannot be implemented. Cameras/alerts do not “replace” MFA as preventive auth; they offset residual risk. A honeypot is deception tech, not this scenario.",
+    "answer": "C",
+    "explanation": "A compensating control fills in when the normal fix, here patching, isn't possible. A corrective control repairs damage after an incident. A deterrent discourages attackers, and a directive control tells people what to do.",
     "objectiveId": "1.1"
   },
   {
     "id": "sy0701-d1-002",
     "domain": "1.0",
-    "objective": "1.2 Summarize fundamental security concepts",
-    "stem": "Attackers encrypt patient records and demand payment before restoring access. Which CIA goal is primarily impacted first?",
+    "objective": "1.1 Compare and contrast various types of security controls",
+    "stem": "An auditor is sorting a company's controls into technical, managerial, operational and physical. Which of these is an operational control?",
     "choices": [
-      "Confidentiality of marketing materials only",
-      "Availability of clinical systems and data",
-      "Integrity of DNS records",
-      "Non-repudiation of email signatures"
+      "Access control vestibule",
+      "Annual risk assessment",
+      "Full-disk encryption",
+      "Security awareness training"
     ],
-    "answer": "B",
-    "explanation": "Ransomware locks systems/data so staff cannot use them — a classic availability hit (often with confidentiality risk if data was exfiltrated). Integrity and non-repudiation are not the primary first impact.",
-    "objectiveId": "1.2"
+    "answer": "D",
+    "explanation": "Operational controls are carried out by people day to day, such as awareness training. The trap is the risk assessment: people do it too, but it guides management decisions, so it's managerial. Disk encryption is technical, and a vestibule is physical.",
+    "objectiveId": "1.1"
   },
   {
     "id": "sy0701-d1-003",
     "domain": "1.0",
-    "objective": "1.2 Summarize fundamental security concepts",
-    "stem": "A contractor connects from a trusted office VLAN. Under Zero Trust, what should the organization still require before granting access to a finance app?",
+    "objective": "1.1 Compare and contrast various types of security controls",
+    "stem": "Ransomware locks a file server, and the team restores it from last night's backup. Which type of control is the restore?",
     "choices": [
-      "Implicit trust because the IP is internal",
-      "Disable logging to improve performance",
-      "Continuous verification of identity, device, and policy — never trust by location alone",
-      "Grant domain admin to speed onboarding"
+      "Compensating",
+      "Preventive",
+      "Corrective",
+      "Detective"
     ],
     "answer": "C",
-    "explanation": "Zero Trust means never trust based on network location. Even internal IPs need authentication/authorization and often device posture checks.",
-    "objectiveId": "1.2"
+    "explanation": "Corrective controls fix the damage after something goes wrong. Compensating controls are substitutes for a control you can't use. Preventive controls act before an incident, and detective controls only reveal it.",
+    "objectiveId": "1.1"
   },
   {
     "id": "sy0701-d1-004",
     "domain": "1.0",
     "objective": "1.2 Summarize fundamental security concepts",
-    "stem": "A user proves who they are with a passkey, is allowed to open only the HR ticket queue, and their actions are written to an audit log. Map these to AAA.",
+    "stem": "In a Zero Trust network, one component weighs identity, device health and policy, then decides whether to grant or deny each request. Which component is it?",
     "choices": [
-      "Authorization, Accounting, Authentication",
-      "Accounting, Authentication, Availability",
-      "Availability, Authorization, Authentication",
-      "Authentication, Authorization, Accounting"
+      "Implicit trust zone",
+      "Policy engine",
+      "Policy administrator",
+      "Policy enforcement point"
     ],
-    "answer": "D",
-    "explanation": "Prove identity = Authentication; permitted actions = Authorization; logging activity = Accounting.",
+    "answer": "B",
+    "explanation": "The policy engine makes the decision. The policy administrator carries it out by telling the enforcement point to open or close the session, and the policy enforcement point is the gate the traffic passes through. An implicit trust zone is the area past that gate.",
     "objectiveId": "1.2"
   },
   {
     "id": "sy0701-d1-005",
     "domain": "1.0",
-    "objective": "1.1 Compare and contrast various types of security controls",
-    "stem": "Which control type is primarily meant to discourage an attack before it happens, such as visible security guards or warning banners?",
+    "objective": "1.2 Summarize fundamental security concepts",
+    "stem": "A manager denies approving a contract, but the approval carries a valid digital signature made with her private key. Which security concept settles the dispute?",
     "choices": [
-      "Deterrent",
-      "Corrective",
-      "Compensating",
-      "Detective"
+      "Confidentiality",
+      "Integrity",
+      "Non-repudiation",
+      "Authorization"
     ],
-    "answer": "A",
-    "explanation": "Deterrent controls aim to discourage attackers. Detective identifies events; corrective remediates after; compensating substitutes when another control is missing.",
-    "objectiveId": "1.1"
+    "answer": "C",
+    "explanation": "Non-repudiation means a person can't credibly deny an action. The same signature also proves the contract wasn't altered (integrity), but the dispute is about who approved it. A signature doesn't hide content (confidentiality) or grant permissions (authorization).",
+    "objectiveId": "1.2"
   },
   {
     "id": "sy0701-d1-006",
     "domain": "1.0",
-    "objective": "1.3 Explain the importance of change management processes and the impact to security",
-    "stem": "An engineer hotfixes a firewall rule in production at 2am with no ticket, peer review, or rollback plan. The next morning a partner VPN fails. What practice was most clearly skipped?",
+    "objective": "1.2 Summarize fundamental security concepts",
+    "stem": "A security team plants a fake API key in a private code repository and sets an alert for any attempt to use it. What is the fake key called?",
     "choices": [
-      "Threat hunting",
-      "Change management",
-      "Steganography",
-      "Tokenization"
+      "Honeyfile",
+      "Honeytoken",
+      "Honeynet",
+      "Honeypot"
     ],
     "answer": "B",
-    "explanation": "Untracked production changes without review/rollback are a change-management failure and a common cause of outages and security regressions.",
-    "objectiveId": "1.3"
+    "explanation": "A honeytoken is fake data, such as a key or login, that nobody should ever use, so any use is a warning. A honeyfile is a bait document, a honeypot is a decoy system, and a honeynet is a network of decoy systems.",
+    "objectiveId": "1.2"
   },
   {
     "id": "sy0701-d1-007",
     "domain": "1.0",
-    "objective": "1.4 Explain the importance of using appropriate cryptographic solutions",
-    "stem": "You download a vendor ISO and compare its published SHA-256 hash to the file you received. What security goal are you verifying?",
+    "objective": "1.2 Summarize fundamental security concepts",
+    "stem": "Employees keep holding the badge-controlled lobby door for people behind them. Which control would BEST stop someone from following an employee inside?",
     "choices": [
-      "Availability of the CDN",
-      "Confidentiality of the hash algorithm",
-      "Integrity of the download",
-      "Physical security of the data center"
+      "Access control vestibule",
+      "Reinforced bollards",
+      "Video surveillance system",
+      "Second badge reader"
     ],
-    "answer": "C",
-    "explanation": "Hash comparison detects modification — integrity. It does not by itself prove confidentiality or availability.",
-    "objectiveId": "1.4"
+    "answer": "A",
+    "explanation": "A vestibule lets one person through at a time, which stops tailgating. Video surveillance records it but doesn't stop it. A second badge reader has the same weakness as the first if someone holds the door. Bollards stop vehicles.",
+    "objectiveId": "1.2"
   },
   {
     "id": "sy0701-d1-008",
     "domain": "1.0",
     "objective": "1.2 Summarize fundamental security concepts",
-    "stem": "A data center uses a mantrap (access control vestibule) at the entrance. What problem does this most directly reduce?",
+    "stem": "A company plans to adopt a security framework. First it compares its current controls with the framework's requirements and lists what's missing. Which activity is this?",
     "choices": [
-      "SQL injection",
-      "Pass-the-hash on domain controllers",
-      "Certificate expiration",
-      "Tailgating / piggybacking into the facility"
+      "Business impact analysis",
+      "Gap analysis",
+      "Risk assessment",
+      "Penetration test"
     ],
-    "answer": "D",
-    "explanation": "Mantraps force one-person entry cycles, reducing tailgating. They do not address application or Active Directory attacks.",
+    "answer": "B",
+    "explanation": "A gap analysis compares where you are with where you need to be. A risk assessment rates threats by likelihood and impact, a business impact analysis ranks how badly outages would hurt, and a penetration test tries to break in.",
     "objectiveId": "1.2"
   },
   {
     "id": "sy0701-d1-009",
     "domain": "1.0",
-    "objective": "1.4 Explain the importance of using appropriate cryptographic solutions",
-    "stem": "A manager denies approving a wire transfer, but the system shows a digitally signed approval tied to their smart card. Which concept supports holding them accountable?",
+    "objective": "1.3 Explain the importance of change management processes and the impact to security",
+    "stem": "A database upgrade fails halfway through its maintenance window, and the team must return to the old version within 30 minutes. Which part of the change request should already explain how?",
     "choices": [
-      "Non-repudiation",
-      "Obfuscation",
-      "Steganography",
-      "Load balancing"
+      "Backout plan",
+      "Standard operating procedure",
+      "Impact analysis",
+      "Test results"
     ],
     "answer": "A",
-    "explanation": "Non-repudiation makes it hard to deny an action — often via digital signatures and strong audit trails.",
-    "objectiveId": "1.4"
+    "explanation": "A backout plan spells out how to undo a change. An impact analysis predicts what the change affects, and test results show how it behaved beforehand. A standard operating procedure covers routine work, not the rollback of one specific change.",
+    "objectiveId": "1.3"
   },
   {
     "id": "sy0701-d1-010",
     "domain": "1.0",
-    "objective": "1.2 Summarize fundamental security concepts",
-    "stem": "Leadership asks security to compare current IAM controls against the board’s Zero Trust target state and list missing controls. What activity is this?",
+    "objective": "1.3 Explain the importance of change management processes and the impact to security",
+    "stem": "A weekend firewall replacement goes as planned, but on Monday payroll fails because it relied on a port nobody had documented. Which change management step would MOST likely have caught this?",
     "choices": [
-      "Penetration testing only",
-      "Gap analysis",
-      "DNS tunneling",
-      "Warm site failover"
+      "Impact analysis",
+      "Approval process",
+      "Maintenance window",
+      "Version control"
     ],
-    "answer": "B",
-    "explanation": "Gap analysis compares current vs desired/required state to prioritize remediation.",
-    "objectiveId": "1.2"
+    "answer": "A",
+    "explanation": "Impact analysis looks for systems and dependencies a change could break. Approval only confirms that someone signed off, a maintenance window limits when the work happens, and version control tracks what changed.",
+    "objectiveId": "1.3"
   },
   {
     "id": "sy0701-d1-011",
     "domain": "1.0",
-    "objective": "1.1 Compare and contrast various types of security controls",
-    "stem": "Which of the following is best classified as a managerial (administrative) control?",
+    "objective": "1.4 Explain the importance of using appropriate cryptographic solutions",
+    "stem": "Two employees picked the same password, yet the hashes stored for them are different. Which technique explains this?",
     "choices": [
-      "A WAF rule blocking SQLi",
-      "A bollard in front of the lobby",
-      "An acceptable use policy approved by leadership",
-      "An EDR sensor on laptops"
+      "Steganography",
+      "Salting",
+      "Tokenization",
+      "Key stretching"
     ],
-    "answer": "C",
-    "explanation": "Policies and standards are managerial/administrative. WAF/EDR are technical; bollards are physical.",
-    "objectiveId": "1.1"
+    "answer": "B",
+    "explanation": "Salting adds a random value to each password before hashing, so equal passwords give different hashes. Key stretching repeats the hash to slow down guessing, but without a salt the results would still match. Tokenization swaps data for a stand-in value, and steganography hides data inside other files.",
+    "objectiveId": "1.4"
   },
   {
     "id": "sy0701-d1-012",
     "domain": "1.0",
     "objective": "1.4 Explain the importance of using appropriate cryptographic solutions",
-    "stem": "Security places a fake “payroll.xlsx” share that nobody should open and alerts when it is accessed. What is this deception artifact commonly called?",
+    "stem": "A browser needs to know whether one website's certificate has been revoked, without downloading the full list of revoked certificates. Which should it use?",
     "choices": [
-      "A cold site",
-      "A SIEM parser",
-      "A CRL",
-      "A honeyfile / honeytoken-style bait"
+      "OCSP",
+      "SCEP",
+      "CRL",
+      "CSR"
     ],
-    "answer": "D",
-    "explanation": "Honeyfiles/honeytokens lure and detect unauthorized access. They are not disaster-recovery sites or certificate lists.",
+    "answer": "A",
+    "explanation": "OCSP asks about one certificate and gets a current answer. A CRL is the full published list that the question rules out. A CSR is a request for a new certificate, and SCEP lets devices enroll for certificates automatically.",
     "objectiveId": "1.4"
   },
   {
     "id": "sy0701-d1-013",
     "domain": "1.0",
-    "objective": "1.2 Summarize fundamental security concepts",
-    "stem": "Which option best describes multi-factor authentication?",
+    "objective": "1.4 Explain the importance of using appropriate cryptographic solutions",
+    "stem": "Alicia needs to send Bryan a confidential contract using asymmetric encryption. Which key should she encrypt it with?",
     "choices": [
-      "Factors from more than one category (e.g., something you have + something you are)",
-      "Two passwords of different lengths",
-      "Two security questions",
-      "A longer passphrase alone"
+      "Bryan's private key",
+      "Bryan's public key",
+      "Alicia's private key",
+      "Alicia's public key"
     ],
-    "answer": "A",
-    "explanation": "MFA requires multiple factor types (knowledge, possession, inherence), not two of the same type.",
-    "objectiveId": "1.2"
+    "answer": "B",
+    "explanation": "Anything encrypted with Bryan's public key can be opened only with his private key, which only he has. Alicia's private key is for signing, which proves who sent the contract but doesn't hide it. If she used her own public key, only she could open it. She should never have Bryan's private key.",
+    "objectiveId": "1.4"
   },
   {
     "id": "sy0701-d1-014",
     "domain": "1.0",
-    "objective": "1.1 Compare and contrast various types of security controls",
-    "stem": "Mandatory annual phishing awareness training for all employees is primarily which control type?",
-    "choices": [
-      "Physical preventive",
-      "Directive / awareness control guiding required behavior",
-      "Technical compensating for missing TLS",
-      "Detective IDS only"
-    ],
-    "answer": "B",
-    "explanation": "Training mandates are directive controls that shape required behavior. They are not physical or purely technical detection.",
-    "objectiveId": "1.1"
-  },
-  {
-    "id": "sy0701-d1-015",
-    "domain": "1.0",
-    "objective": "1.2 Summarize fundamental security concepts",
-    "stem": "A misconfigured public cloud bucket exposes customer SSNs. Which CIA goal was violated?",
-    "choices": [
-      "Availability",
-      "Integrity",
-      "Confidentiality",
-      "Non-repudiation"
-    ],
-    "answer": "C",
-    "explanation": "Unauthorized disclosure of sensitive data is a confidentiality failure.",
-    "objectiveId": "1.2"
-  },
-  {
-    "id": "sy0701-d1-016",
-    "domain": "1.0",
-    "objective": "1.1 Compare and contrast various types of security controls",
-    "stem": "A firewall blocking outbound connections to known C2 IPs is primarily:",
-    "choices": [
-      "Detective only, because it generates a ticket later",
-      "Corrective, because it rebuilds the host",
-      "Physical, because IPs are numbers",
-      "Preventive/protective, because it stops the traffic"
-    ],
-    "answer": "D",
-    "explanation": "Blocking malicious traffic prevents the activity. Detection alone would alert without necessarily stopping it.",
-    "objectiveId": "1.1"
-  },
-  {
-    "id": "sy0701-d1-017",
-    "domain": "1.0",
     "objective": "1.4 Explain the importance of using appropriate cryptographic solutions",
-    "stem": "Which statement about hashing vs encryption is most accurate for Sec+ fundamentals?",
+    "stem": "A company runs its own certificate authority. It needs a dedicated, tamper-resistant device to generate and guard the signing keys. Which BEST fits?",
     "choices": [
-      "Encryption is reversible with the correct key; cryptographic hashes are one-way",
-      "Hashes are designed to be reversed with the right key",
-      "Encryption always provides non-repudiation by itself",
-      "Hashing replaces the need for TLS"
+      "Hardware security module",
+      "Trusted platform module",
+      "Secure enclave",
+      "Key escrow service"
     ],
     "answer": "A",
-    "explanation": "Encryption is reversible with keys; hashes are one-way integrity fingerprints. TLS and signatures address other goals.",
+    "explanation": "A hardware security module (HSM) is a dedicated device built to create, store and use high-value keys. A trusted platform module (TPM) is a chip tied to one computer, mostly for disk encryption and boot checks. A secure enclave is a protected area inside a processor, and key escrow means a third party holds a copy of a key.",
     "objectiveId": "1.4"
-  },
-  {
-    "id": "sy0701-d1-018",
-    "domain": "1.0",
-    "objective": "1.2 Summarize fundamental security concepts",
-    "stem": "“All remote access must use MFA” is written at a high level by leadership. A separate document lists the exact Okta steps technicians follow. What is the high-level statement?",
-    "choices": [
-      "A procedure",
-      "A policy (or policy requirement)",
-      "A packet capture",
-      "A vulnerability scan"
-    ],
-    "answer": "B",
-    "explanation": "Policies state what must be done; procedures detail how. The Okta steps are procedural.",
-    "objectiveId": "1.2"
   },
   {
     "id": "sy0701-d2-001",
     "domain": "2.0",
     "objective": "2.1 Compare and contrast common threat actors and motivations",
-    "stem": "A group defaces government websites and leaks documents to protest a policy. Which actor type best fits?",
+    "stem": "An intruder spends 14 months inside a defense contractor's network, quietly copying aircraft designs and making no demands. Which threat actor is MOST likely?",
     "choices": [
-      "Insider accidental",
-      "Careless vendor with no motive",
+      "Organized crime",
       "Hacktivist",
-      "Nation-state focused only on ransom"
+      "Unskilled attacker",
+      "Nation-state"
     ],
-    "answer": "C",
-    "explanation": "Hacktivists are often ideologically motivated. Accidental insiders lack intent; classic ransomware crews are financially motivated.",
+    "answer": "D",
+    "explanation": "Long, patient, well-funded spying on defense secrets points to a nation-state. Organized crime wants money and would usually make a demand. A hacktivist wants attention, and an unskilled attacker rarely stays hidden that long.",
     "objectiveId": "2.1"
   },
   {
     "id": "sy0701-d2-002",
     "domain": "2.0",
-    "objective": "2.2 Explain common threat vectors and attack surfaces",
-    "stem": "An email to the CFO references a real pending acquisition and asks for an urgent wire, with a lookalike domain. What is this?",
+    "objective": "2.1 Compare and contrast common threat actors and motivations",
+    "stem": "To hit a deadline, a marketing team uploads customer lists to a file-sharing service that IT never approved. Which term BEST describes this?",
     "choices": [
-      "Generic spam with no targeting",
-      "A SYN flood",
-      "A passive vulnerability scan",
-      "Spear phishing / BEC-style targeted social engineering"
+      "Malicious insider",
+      "Supply chain attack",
+      "Social engineering",
+      "Shadow IT"
     ],
     "answer": "D",
-    "explanation": "Personalized, high-value targeting is spear phishing (often BEC). SYN floods are availability attacks.",
-    "objectiveId": "2.2"
+    "explanation": "Shadow IT is technology that staff use without IT's approval. A malicious insider means to cause harm, and this team only wanted to finish its work. Nobody tricked them (social engineering), and no supplier was compromised (supply chain attack).",
+    "objectiveId": "2.1"
   },
   {
     "id": "sy0701-d2-003",
     "domain": "2.0",
-    "objective": "2.3 Explain various types of vulnerabilities",
-    "stem": "A public web app is still running a framework with a known critical RCE CVE published last month and no patch applied. What is the most accurate description?",
+    "objective": "2.1 Compare and contrast common threat actors and motivations",
+    "stem": "After a company announces a controversial pipeline, attackers replace its home page with protest messages. They ask for no money. Which threat actor is MOST likely?",
     "choices": [
-      "An unmitigated technical vulnerability with high exploitability",
-      "A physical vulnerability",
-      "Proof that Zero Trust is complete",
-      "A false positive by definition"
+      "Hacktivist",
+      "Insider threat",
+      "Nation-state",
+      "Organized crime"
     ],
     "answer": "A",
-    "explanation": "Known unpatched critical RCEs on exposed systems are serious technical vulnerabilities.",
-    "objectiveId": "2.3"
+    "explanation": "Hacktivists attack to promote a cause, and a public protest message is their signature. Organized crime is after money, and a nation-state usually prefers to spy or disrupt without announcing it. Nothing here points to an insider.",
+    "objectiveId": "2.1"
   },
   {
     "id": "sy0701-d2-004",
-    "domain": "1.0",
-    "objective": "1.2 Summarize fundamental security concepts",
-    "stem": "Before encrypting files, malware steals sensitive data and threatens to publish it. What dual impact should responders plan for?",
+    "domain": "2.0",
+    "objective": "2.2 Explain common threat vectors and attack surfaces",
+    "stem": "An accounts payable clerk gets an email from the CFO's real mailbox, which attackers took over yesterday. It asks her to change a supplier's bank details. Which attack is this?",
     "choices": [
-      "Only availability",
-      "Availability and confidentiality (and possible integrity issues)",
-      "Only non-repudiation",
-      "Only physical theft of laptops"
+      "Typosquatting",
+      "Brand impersonation",
+      "Business email compromise",
+      "Watering hole attack"
     ],
-    "answer": "B",
-    "explanation": "Modern ransomware often double-extorts: encryption (availability) plus leakage (confidentiality).",
-    "objectiveId": "1.2"
+    "answer": "C",
+    "explanation": "Business email compromise uses a real or convincing executive account to redirect payments. Brand impersonation pretends to be a well-known company, typosquatting relies on a misspelled web address, and a watering hole attack infects a site the victims already visit.",
+    "objectiveId": "2.2"
   },
   {
     "id": "sy0701-d2-005",
     "domain": "2.0",
-    "objective": "2.4 Given a scenario, analyze indicators of malicious activity",
-    "stem": "A search box concatenates user input into a SQL query without parameterization. An attacker submits `' OR 1=1--`. What attack is this?",
+    "objective": "2.2 Explain common threat vectors and attack surfaces",
+    "stem": "Attackers learn that engineers at several power companies read the same small industry forum, so they plant malware on the forum. Which technique is this?",
     "choices": [
-      "XSS stored in HTML comments only",
-      "ARP spoofing",
-      "SQL injection abusing unsanitized input",
-      "Pass-the-ticket"
+      "Spear phishing",
+      "Watering hole",
+      "Pretexting",
+      "Typosquatting"
     ],
-    "answer": "C",
-    "explanation": "Manipulating SQL via unsanitized input is SQLi. XSS targets browsers; Pass-the-ticket is Kerberos abuse.",
-    "objectiveId": "2.4"
+    "answer": "B",
+    "explanation": "A watering hole attack infects a site the targets already trust and visit. Spear phishing sends the target a tailored message, typosquatting needs a mistyped address, and pretexting uses an invented story to get information.",
+    "objectiveId": "2.2"
   },
   {
     "id": "sy0701-d2-006",
-    "domain": "1.0",
-    "objective": "1.4 Explain the importance of using appropriate cryptographic solutions",
-    "stem": "An attacker tries millions of password guesses against a login API without using a stolen hash file. What is this closest to?",
+    "domain": "2.0",
+    "objective": "2.2 Explain common threat vectors and attack surfaces",
+    "stem": "A customer mistypes one letter of her bank's web address and lands on a convincing copy of the login page. Which technique did the attacker rely on?",
     "choices": [
-      "Offline rainbow table attack",
-      "Golden ticket forgery",
-      "DLL sideloading",
-      "Online brute-force / password spraying style guessing"
+      "Typosquatting",
+      "Watering hole",
+      "Smishing",
+      "DNS poisoning"
     ],
-    "answer": "D",
-    "explanation": "Guessing against a live login is online brute force (or spraying if few passwords across many accounts). Rainbow tables are offline against hashes.",
-    "objectiveId": "1.4"
+    "answer": "A",
+    "explanation": "Typosquatting means registering lookalike addresses and waiting for typing mistakes. DNS poisoning would send her to the fake site even if she typed the address correctly. A watering hole infects a real site, and smishing arrives by text message.",
+    "objectiveId": "2.2"
   },
   {
     "id": "sy0701-d2-007",
     "domain": "2.0",
-    "objective": "2.5 Explain the purpose of mitigation techniques used to secure the enterprise",
-    "stem": "Which mitigation most directly reduces risk from known published software flaws?",
+    "objective": "2.2 Explain common threat vectors and attack surfaces",
+    "stem": "Someone phones an employee, says he's from the help desk, and asks her to read out the one-time code on her screen. Which type of attack is this?",
     "choices": [
-      "Timely patch and vulnerability management",
-      "Ignoring CVEs until annual audit",
-      "Disabling all logging",
-      "Sharing one admin password"
+      "Tailgating",
+      "Smishing",
+      "Whaling",
+      "Vishing"
     ],
-    "answer": "A",
-    "explanation": "Patching/remediation addresses known flaws. Disabling logs and shared passwords increase risk.",
-    "objectiveId": "2.5"
+    "answer": "D",
+    "explanation": "Vishing is phishing by voice call. Smishing uses text messages, whaling goes after senior executives, and tailgating means following someone through a secured door. No real help desk needs a user's one-time code.",
+    "objectiveId": "2.2"
   },
   {
     "id": "sy0701-d2-008",
-    "domain": "4.0",
-    "objective": "4.1 Given a scenario, apply common security techniques to computing resources",
-    "stem": "A Linux server still has unused FTP and Telnet enabled with default banners. What hardening step is most appropriate first?",
+    "domain": "2.0",
+    "objective": "2.2 Explain common threat vectors and attack surfaces",
+    "stem": "Attackers break into a managed service provider and use its remote management tool to push ransomware to 60 client companies. From the clients' side, which threat vector was used?",
     "choices": [
-      "Add more open ports for redundancy",
-      "Disable unused services and enforce secure remote admin (e.g., SSH with strong auth)",
-      "Remove the host from inventory",
-      "Turn off NTP forever"
+      "Default credentials",
+      "Open service ports",
+      "Supply chain",
+      "Removable devices"
     ],
-    "answer": "B",
-    "explanation": "Hardening reduces attack surface — disable unused/insecure services and use secure management channels.",
-    "objectiveId": "4.1"
+    "answer": "C",
+    "explanation": "The clients were reached through a supplier they trusted, which makes this a supply chain attack. Open service ports, default credentials and removable devices are all real ways in, but none of them is how these 60 companies were hit.",
+    "objectiveId": "2.2"
   },
   {
     "id": "sy0701-d2-009",
     "domain": "2.0",
-    "objective": "2.1 Compare and contrast common threat actors and motivations",
-    "stem": "A widely used npm package ships a malicious update that steals tokens from developer laptops. What risk category is this?",
+    "objective": "2.3 Explain various types of vulnerabilities",
+    "stem": "A banking app checks the balance, then deducts the money a moment later. An attacker sends two withdrawals at the same instant, and both go through. Which vulnerability is this?",
     "choices": [
-      "Physical destruction",
-      "Perfect forward secrecy failure only",
-      "Software supply-chain compromise",
-      "Badge cloning"
+      "Buffer overflow",
+      "Race condition",
+      "SQL injection",
+      "Memory injection"
     ],
-    "answer": "C",
-    "explanation": "Malicious dependency updates are supply-chain attacks abusing trust in third-party software.",
-    "objectiveId": "2.1"
+    "answer": "B",
+    "explanation": "In a race condition, the result depends on timing. Here both requests passed the check before either one was deducted (time-of-check to time-of-use). A buffer overflow writes past a memory limit, memory injection runs code inside another process, and SQL injection changes a database query.",
+    "objectiveId": "2.3"
   },
   {
     "id": "sy0701-d2-010",
     "domain": "2.0",
-    "objective": "2.4 Given a scenario, analyze indicators of malicious activity",
-    "stem": "EDR shows a workstation beaconing hourly to a rare domain at 3am with encoded payloads. What is a likely concern?",
+    "objective": "2.3 Explain various types of vulnerabilities",
+    "stem": "Malware inside one customer's virtual machine breaks into the hypervisor and reads data from other customers' machines. Which vulnerability does this describe?",
     "choices": [
-      "Healthy software update CDN",
-      "Successful MFA enrollment",
-      "DHCP renewals only",
-      "Possible command-and-control or exfiltration activity"
+      "VM escape",
+      "VM sprawl",
+      "Side loading",
+      "Resource reuse"
     ],
-    "answer": "D",
-    "explanation": "Periodic rare-domain beaconing is a common C2/exfil indicator worth investigating.",
-    "objectiveId": "2.4"
+    "answer": "A",
+    "explanation": "VM escape means breaking out of a guest machine into the host. Resource reuse exposes data left behind in memory or storage that is handed to another machine. VM sprawl is losing track of virtual machines, and side loading is installing mobile apps from outside the official store.",
+    "objectiveId": "2.3"
   },
   {
     "id": "sy0701-d2-011",
-    "domain": "3.0",
-    "objective": "3.4 Explain the importance of resilience and recovery in security architecture",
-    "stem": "A storage bucket ACL is set to public-read and contains backups with API keys. What is the primary issue?",
+    "domain": "2.0",
+    "objective": "2.3 Explain various types of vulnerabilities",
+    "stem": "An employee installs an app on a company phone from a website instead of the official store. The phone's operating system hasn't been modified. Which risk is this?",
     "choices": [
-      "Cloud storage misconfiguration leading to data exposure",
-      "Too much encryption",
-      "Mandatory MFA on the bucket",
-      "An overzealous WAF"
+      "Side loading",
+      "Bluejacking",
+      "SIM swapping",
+      "Jailbreaking"
     ],
     "answer": "A",
-    "explanation": "Public buckets with secrets are a classic cloud misconfiguration/exposure problem.",
-    "objectiveId": "3.4"
+    "explanation": "Side loading is installing apps from outside the approved store. Jailbreaking removes the phone's built-in restrictions, which the question rules out. SIM swapping steals a phone number, and bluejacking sends unwanted Bluetooth messages.",
+    "objectiveId": "2.3"
   },
   {
     "id": "sy0701-d2-012",
     "domain": "2.0",
-    "objective": "2.2 Explain common threat vectors and attack surfaces",
-    "stem": "An attacker calls the help desk claiming to be the CEO stuck in an airport and needs a password reset now. What technique is this?",
+    "objective": "2.3 Explain various types of vulnerabilities",
+    "stem": "Attackers exploit a flaw in a VPN appliance before the vendor knows it exists, so no patch is available. Which type of vulnerability is this?",
     "choices": [
-      "Pass-the-hash",
-      "Pretexting social engineering",
-      "SQL injection",
-      "VLAN hopping"
+      "End-of-life",
+      "Zero-day",
+      "Legacy software",
+      "Misconfiguration"
     ],
     "answer": "B",
-    "explanation": "Pretexting uses a fabricated scenario to manipulate people into granting access or information.",
-    "objectiveId": "2.2"
+    "explanation": "A zero-day is a flaw the vendor has had no time to fix. End-of-life and legacy products can also go without patches, but that's because support has ended. A misconfiguration is a setup mistake, not a flaw in the product.",
+    "objectiveId": "2.3"
   },
   {
     "id": "sy0701-d2-013",
-    "domain": "4.0",
-    "objective": "4.8 Explain appropriate incident response activities",
-    "stem": "Malware is confirmed on a laptop. What is an appropriate short-term containment step?",
+    "domain": "2.0",
+    "objective": "2.3 Explain various types of vulnerabilities",
+    "stem": "A forum saves comments without checking them. When members open a thread, a script hidden in one comment runs in their browsers and steals their session cookies. Which vulnerability is this?",
     "choices": [
-      "Post credentials to a public channel",
-      "Re-image immediately with no imaging of volatile data if forensics may be needed — always wipe first without thought",
-      "Isolate/quarantine the host from the network while preserving evidence when possible",
-      "Disable MFA for the user to help them work"
+      "SQL injection",
+      "Cross-site request forgery",
+      "Directory traversal",
+      "Cross-site scripting"
     ],
-    "answer": "C",
-    "explanation": "Containment isolates the host to stop spread. Blind wiping can destroy evidence; disabling MFA increases risk.",
-    "objectiveId": "4.8"
+    "answer": "D",
+    "explanation": "Cross-site scripting runs the attacker's script in other users' browsers. Cross-site request forgery tricks a logged-in browser into sending a request the user didn't intend. SQL injection targets the database, and directory traversal reads files outside the web folder.",
+    "objectiveId": "2.3"
   },
   {
     "id": "sy0701-d2-014",
     "domain": "2.0",
-    "objective": "2.1 Compare and contrast common threat actors and motivations",
-    "stem": "Which trait is most associated with nation-state / APT-style actors versus casual script kiddies?",
+    "objective": "2.4 Given a scenario, analyze indicators of malicious activity",
+    "stem": "Logs show one failed login on each of 900 accounts within ten minutes. Every attempt used the same password. Which attack is this?",
     "choices": [
-      "Low resources and random spray only",
-      "Never using custom malware",
-      "Only attacking printers",
-      "Higher sophistication, persistence, and strategic objectives"
+      "Credential stuffing",
+      "Password spraying",
+      "Brute-force attack",
+      "Rainbow table attack"
     ],
-    "answer": "D",
-    "explanation": "APTs tend to be well-resourced, persistent, and goal-driven.",
-    "objectiveId": "2.1"
+    "answer": "B",
+    "explanation": "Password spraying tries one common password across many accounts, which avoids lockouts. A brute-force attack tries many passwords on one account. Credential stuffing uses username and password pairs leaked from another site, and a rainbow table cracks stolen hashes offline.",
+    "objectiveId": "2.4"
   },
   {
     "id": "sy0701-d2-015",
     "domain": "2.0",
     "objective": "2.4 Given a scenario, analyze indicators of malicious activity",
-    "stem": "A forum stores comments unsanitized. Visiting users execute attacker JavaScript in their browsers. What is this?",
+    "stem": "One account signs in from Houston and, 20 minutes later, from Warsaw. Which indicator of malicious activity is this?",
     "choices": [
-      "Cross-site scripting (XSS)",
-      "SQL injection against the DB engine only",
-      "SMB relay",
-      "Kerberoasting"
+      "Out-of-cycle logging",
+      "Concurrent session usage",
+      "Account lockout",
+      "Impossible travel"
     ],
-    "answer": "A",
-    "explanation": "XSS runs attacker script in victims’ browsers via unsanitized web content.",
+    "answer": "D",
+    "explanation": "This is impossible travel: nobody can get from Houston to Warsaw in 20 minutes, so someone else is probably using the account. Concurrent session usage means several sessions are open at once, wherever they are. Nothing here shows an account lockout or logging at unusual times (out-of-cycle logging).",
     "objectiveId": "2.4"
   },
   {
     "id": "sy0701-d2-016",
     "domain": "2.0",
-    "objective": "2.2 Explain common threat vectors and attack surfaces",
-    "stem": "An employee works from a coffee shop Wi-Fi without a VPN and enters a banking password. What risk increased most?",
+    "objective": "2.4 Given a scenario, analyze indicators of malicious activity",
+    "stem": "Two weeks after an administrator is fired, a script he left behind notices that his name is gone from the HR system and deletes the payroll files. Which type of malware is this?",
     "choices": [
-      "Stronger certificate pinning automatically",
-      "On-path eavesdropping / credential theft on an untrusted network",
-      "Immutable infrastructure",
-      "Automatic disk wipe"
+      "Worm",
+      "Logic bomb",
+      "Rootkit",
+      "Trojan"
     ],
     "answer": "B",
-    "explanation": "Open Wi-Fi raises on-path and eavesdropping risk; VPN/TLS hygiene reduces exposure.",
-    "objectiveId": "2.2"
+    "explanation": "A logic bomb waits for a condition, here a missing name, before it acts. A Trojan hides inside something that looks useful, a rootkit hides an attacker's presence on a system, and a worm spreads by itself.",
+    "objectiveId": "2.4"
   },
   {
     "id": "sy0701-d2-017",
     "domain": "2.0",
     "objective": "2.4 Given a scenario, analyze indicators of malicious activity",
-    "stem": "Malware starts as a standard user process then exploits a local vuln to run as SYSTEM. What occurred?",
+    "stem": "Overnight, malware spreads across 200 unpatched servers while nobody is logged in or opening files. Which type of malware is MOST likely?",
     "choices": [
-      "DNS poisoning only",
-      "Certificate pinning",
-      "Vertical privilege escalation",
-      "A cold site activation"
+      "Spyware",
+      "Virus",
+      "Worm",
+      "Trojan"
     ],
     "answer": "C",
-    "explanation": "Moving from limited to higher privileges on the same system is (vertical) privilege escalation.",
+    "explanation": "A worm copies itself from system to system with no help from a user. A virus needs someone to run an infected file, and a Trojan needs someone to install it. Spyware watches the user instead of spreading.",
     "objectiveId": "2.4"
   },
   {
     "id": "sy0701-d2-018",
     "domain": "2.0",
-    "objective": "2.5 Explain the purpose of mitigation techniques used to secure the enterprise",
-    "stem": "The company only allows signed binaries from an approved list to execute on endpoints. What control is this?",
+    "objective": "2.4 Given a scenario, analyze indicators of malicious activity",
+    "stem": "An attacker sends small DNS queries that appear to come from the victim's address. Open DNS servers then flood the victim with much larger replies. Which attack is this?",
     "choices": [
-      "Open relay mail",
-      "Anycast DNS",
-      "Default permit firewalling",
-      "Application allowlisting"
+      "Credential replay",
+      "DNS poisoning",
+      "On-path attack",
+      "Amplified DDoS"
     ],
     "answer": "D",
-    "explanation": "Allowlisting permits only approved software — reducing unknown malware execution.",
-    "objectiveId": "2.5"
+    "explanation": "This is an amplified, reflected DDoS: small requests become large replies aimed at a spoofed address. DNS poisoning plants false records to send users to the wrong site. An on-path attacker sits between two parties, and credential replay reuses captured logins.",
+    "objectiveId": "2.4"
   },
   {
     "id": "sy0701-d2-019",
     "domain": "2.0",
-    "objective": "2.3 Explain various types of vulnerabilities",
-    "stem": "A new firewall still uses the vendor default admin password on the WAN management interface. What is the issue?",
+    "objective": "2.4 Given a scenario, analyze indicators of malicious activity",
+    "stem": "An attacker interferes with a connection so the browser and server settle on an old, weak version of TLS. Which attack is this?",
     "choices": [
-      "A common, easily exploited misconfiguration",
-      "Best practice for support",
-      "Required by PCI to keep defaults",
-      "A form of MFA"
+      "Collision",
+      "Downgrade",
+      "Birthday",
+      "Replay"
     ],
-    "answer": "A",
-    "explanation": "Default credentials on exposed management interfaces are a frequent critical finding.",
-    "objectiveId": "2.3"
+    "answer": "B",
+    "explanation": "A downgrade attack forces both sides onto weaker protection that's easier to break. Collision and birthday attacks look for two inputs that give the same hash, and a replay attack resends captured traffic.",
+    "objectiveId": "2.4"
   },
   {
     "id": "sy0701-d2-020",
     "domain": "2.0",
     "objective": "2.4 Given a scenario, analyze indicators of malicious activity",
-    "stem": "A flood of traffic from thousands of IoT bots overwhelms a public website. What is the primary goal of the attack?",
+    "stem": "A web server log shows repeated requests containing ../../../etc/passwd. Which attack is being attempted?",
     "choices": [
-      "Improve integrity of checksums",
-      "Deny availability to legitimate users",
-      "Encrypt data at rest",
-      "Clone RFID badges"
+      "Cross-site scripting",
+      "Directory traversal",
+      "SQL injection",
+      "Privilege escalation"
     ],
     "answer": "B",
-    "explanation": "DDoS targets availability by exhausting resources.",
+    "explanation": "Directory traversal uses ../ sequences to climb out of the web folder and read a system file. SQL injection would show database syntax, and cross-site scripting would show script tags. Privilege escalation means gaining higher rights, which this request doesn't do.",
     "objectiveId": "2.4"
   },
   {
     "id": "sy0701-d2-021",
     "domain": "2.0",
-    "objective": "2.4 Given a scenario, analyze indicators of malicious activity",
-    "stem": "Attackers try username/password pairs leaked from another breach against your SSO portal. What is this?",
+    "objective": "2.5 Explain the purpose of mitigation techniques used to secure the enterprise",
+    "stem": "Point-of-sale terminals run the same three programs every day. Which mitigation would BEST stop brand-new malware from running on them?",
     "choices": [
-      "ARP spoofing",
-      "SQL wildcard injection only",
-      "Credential stuffing / reuse attack",
-      "Warm site testing"
+      "Application deny list",
+      "Signature-based antivirus",
+      "Host-based firewall",
+      "Application allow list"
     ],
-    "answer": "C",
-    "explanation": "Reusing breached credentials against other sites is credential stuffing.",
-    "objectiveId": "2.4"
+    "answer": "D",
+    "explanation": "An allow list runs only approved programs, so unknown malware is blocked by default. A deny list and signature-based antivirus stop only what is already known to be bad. A host-based firewall filters traffic, not programs.",
+    "objectiveId": "2.5"
   },
   {
     "id": "sy0701-d2-022",
     "domain": "2.0",
-    "objective": "2.1 Compare and contrast common threat actors and motivations",
-    "stem": "Why does segmenting OT/IoT devices away from the corporate laptop VLAN reduce ransomware impact?",
+    "objective": "2.5 Explain the purpose of mitigation techniques used to secure the enterprise",
+    "stem": "An administrator is preparing a Linux web server that will face the internet. Which step does the MOST to shrink its attack surface?",
     "choices": [
-      "It increases lateral movement paths",
-      "It removes the need for patches",
-      "It disables all authentication",
-      "It limits blast radius and lateral movement between segments"
+      "Adding a second web server",
+      "Enabling verbose logging",
+      "Disabling unused services",
+      "Scheduling nightly backups"
     ],
-    "answer": "D",
-    "explanation": "Segmentation constrains spread; it does not eliminate patching or auth needs.",
-    "objectiveId": "2.1"
+    "answer": "C",
+    "explanation": "Every running service is a possible way in, so turning off the ones you don't need shrinks the attack surface. Verbose logging helps you spot an attack, backups help you recover, and a second web server adds availability. All three are useful, but none removes a way in.",
+    "objectiveId": "2.5"
   },
   {
     "id": "sy0701-d2-023",
     "domain": "2.0",
-    "objective": "2.2 Explain common threat vectors and attack surfaces",
-    "stem": "Finance receives an email that looks like the CEO asking to bypass dual-control for a vendor payment. What is the best immediate response pattern?",
+    "objective": "2.5 Explain the purpose of mitigation techniques used to secure the enterprise",
+    "stem": "Every audit finds that workstations have drifted from the approved settings. Which mitigation checks them continuously and puts the settings back?",
     "choices": [
-      "Out-of-band verification via known-good contact channel and follow payment policy",
-      "Pay immediately to avoid delay",
-      "Disable all email filtering",
-      "Share the CFO password with the requester"
+      "Configuration enforcement",
+      "Vulnerability management",
+      "Network segmentation",
+      "Application allow listing"
     ],
     "answer": "A",
-    "explanation": "BEC defenses rely on out-of-band verification and enforced payment controls — not urgency compliance.",
-    "objectiveId": "2.2"
+    "explanation": "Configuration enforcement keeps systems on the approved baseline by correcting drift automatically. Vulnerability management finds and fixes known flaws, application allow listing controls which programs run, and network segmentation limits which systems can talk to each other.",
+    "objectiveId": "2.5"
   },
   {
     "id": "sy0701-d2-024",
     "domain": "2.0",
-    "objective": "2.2 Explain common threat vectors and attack surfaces",
-    "stem": "Remote admins still use Telnet to manage switches. What is the main risk?",
+    "objective": "2.5 Explain the purpose of mitigation techniques used to secure the enterprise",
+    "stem": "A company moves everyone to a new VPN but leaves the old VPN server running, unused. Months later, attackers get in through it. Which mitigation would have removed this risk entirely?",
     "choices": [
-      "Telnet provides perfect forward secrecy",
-      "Credentials and sessions can be intercepted in cleartext",
-      "Telnet enforces MFA by default",
-      "Telnet replaces TACACS+ accounting"
+      "Patching",
+      "Segmentation",
+      "Monitoring",
+      "Decommissioning"
     ],
-    "answer": "B",
-    "explanation": "Telnet is cleartext — prefer SSH or other encrypted management.",
-    "objectiveId": "2.2"
+    "answer": "D",
+    "explanation": "Nobody needed the old server, so decommissioning it would have removed the way in. Patching and segmentation would have lowered the risk while leaving the server exposed, and monitoring would only have helped the team notice sooner.",
+    "objectiveId": "2.5"
   },
   {
     "id": "sy0701-d3-001",
     "domain": "3.0",
     "objective": "3.1 Compare and contrast security implications of different architecture models",
-    "stem": "An org uses MFA, EDR, email filtering, network segmentation, and backups. What principle does this layered approach illustrate?",
+    "stem": "A company rents virtual machines from a public cloud provider (IaaS). Who is responsible for patching the operating systems on those virtual machines?",
     "choices": [
-      "Single point of failure by design",
-      "Security through obscurity alone",
-      "Defense in depth",
-      "Default trust for intranet"
+      "The hypervisor vendor",
+      "The cloud provider",
+      "The customer",
+      "The operating system vendor"
     ],
     "answer": "C",
-    "explanation": "Multiple complementary layers so one failure is not catastrophic = defense in depth.",
+    "explanation": "In IaaS the cloud provider secures the buildings, hardware and hypervisor, and the customer secures everything from the guest operating system up. The operating system vendor publishes patches but doesn't install them for you. The hypervisor vendor has no part in the guest machines.",
     "objectiveId": "3.1"
   },
   {
     "id": "sy0701-d3-002",
     "domain": "3.0",
-    "objective": "3.2 Given a scenario, apply security principles to secure enterprise infrastructure",
-    "stem": "Payment systems are placed on an isolated VLAN with strict ACLs from general user networks. What is the primary security benefit?",
+    "objective": "3.1 Compare and contrast security implications of different architecture models",
+    "stem": "A team wants every environment built the same way from version-controlled files, so nobody configures servers by hand. Which approach fits BEST?",
     "choices": [
-      "Faster Wi-Fi for guests",
-      "Elimination of all logging",
-      "Automatic GDPR compliance",
-      "Reduced lateral movement / limited blast radius"
+      "Serverless architecture",
+      "Containerization",
+      "Software-defined networking",
+      "Infrastructure as code"
     ],
     "answer": "D",
-    "explanation": "Segmentation limits how far attackers and malware can move.",
-    "objectiveId": "3.2"
+    "explanation": "Infrastructure as code defines servers, networks and settings in files that can be reviewed and reused. Containerization packages an application, software-defined networking controls network paths in software, and serverless architecture removes server management. None of those describes the whole environment by itself.",
+    "objectiveId": "3.1"
   },
   {
     "id": "sy0701-d3-003",
-    "domain": "1.0",
-    "objective": "1.4 Explain the importance of using appropriate cryptographic solutions",
-    "stem": "Laptop disks use BitLocker/FileVault with keys escrowed in a managed directory. What does this primarily protect?",
+    "domain": "3.0",
+    "objective": "3.1 Compare and contrast security implications of different architecture models",
+    "stem": "A power plant requires that its control network have no connection of any kind to other networks. Which design meets that requirement?",
     "choices": [
-      "Confidentiality of data if the device is stolen",
-      "Availability during DDoS",
-      "Integrity of BGP routes",
-      "Physical fence height"
+      "Dedicated VLAN",
+      "Air-gapped network",
+      "Screened subnet",
+      "Software-defined network"
     ],
-    "answer": "A",
-    "explanation": "Disk encryption protects confidentiality of data at rest on lost/stolen devices.",
-    "objectiveId": "1.4"
+    "answer": "B",
+    "explanation": "An air gap means there's no network path at all. A VLAN is logical separation on shared equipment, so a mistake or exploit can still cross it. A screened subnet is built to be reachable, and a software-defined network is still connected.",
+    "objectiveId": "3.1"
   },
   {
     "id": "sy0701-d3-004",
     "domain": "3.0",
-    "objective": "3.3 Compare and contrast concepts and strategies to protect data",
-    "stem": "Regulated health data is labeled “Restricted” and only clinicians’ roles can open it. What practice is this?",
+    "objective": "3.1 Compare and contrast security implications of different architecture models",
+    "stem": "A water utility finds a critical flaw in the controllers that run its pumps. The patch needs a six-hour shutdown, and the pumps can't stop this month. What should the utility do FIRST?",
     "choices": [
-      "Open S3 by default",
-      "Data classification with least-privilege access",
-      "Disabling DLP",
-      "Publishing PHI to Slack for speed"
+      "Run a full active scan of the controllers",
+      "Wait for the next planned maintenance window",
+      "Shut the pumps down and patch immediately",
+      "Isolate the controllers on a restricted segment"
     ],
-    "answer": "B",
-    "explanation": "Classification + access control protects sensitive data categories.",
-    "objectiveId": "3.3"
+    "answer": "D",
+    "explanation": "When a system can't be patched yet, limit who can reach it, then patch at the next planned outage. Shutting down breaks the requirement, and only waiting for maintenance leaves the flaw exposed all month. An active scan can crash older controllers, and the flaw is already known.",
+    "objectiveId": "3.1"
   },
   {
     "id": "sy0701-d3-005",
     "domain": "3.0",
-    "objective": "3.4 Explain the importance of resilience and recovery in security architecture",
-    "stem": "A DR facility has hardware and connectivity partially ready but needs days to restore full operations. What site type is this closest to?",
+    "objective": "3.1 Compare and contrast security implications of different architecture models",
+    "stem": "A startup wants its code to run only when an event occurs, and it doesn't want to patch or manage any machines. Which architecture fits BEST?",
     "choices": [
-      "Hot site (near-immediate cutover)",
-      "Cold site with empty floor only",
-      "Warm site",
-      "Honeynet"
+      "Microservices",
+      "Containerization",
+      "Virtualization",
+      "Serverless"
     ],
-    "answer": "C",
-    "explanation": "Warm sites are between hot (ready) and cold (minimal).",
-    "objectiveId": "3.4"
+    "answer": "D",
+    "explanation": "With serverless, the provider runs the code on demand and looks after the servers. Microservices split an application into small parts but still need somewhere to run. Containerization and virtualization both leave the team with images or operating systems to patch.",
+    "objectiveId": "3.1"
   },
   {
     "id": "sy0701-d3-006",
-    "domain": "2.0",
-    "objective": "2.4 Given a scenario, analyze indicators of malicious activity",
-    "stem": "Which backup practice best improves ransomware resilience?",
+    "domain": "3.0",
+    "objective": "3.2 Given a scenario, apply security principles to secure enterprise infrastructure",
+    "stem": "Administrators may reach servers in a secure zone only by first signing in to one hardened, closely monitored host. What is that host called?",
     "choices": [
-      "Only one on-site copy attached 24/7",
-      "Emailing zips to personal Gmail",
-      "Disabling backup logs",
-      "3-2-1 style copies including offline/immutable or offsite copies"
+      "Load balancer",
+      "Proxy server",
+      "Network sensor",
+      "Jump server"
     ],
     "answer": "D",
-    "explanation": "Multiple copies/media and offline/offsite (3-2-1) help survive ransomware that encrypts live shares.",
-    "objectiveId": "2.4"
+    "explanation": "A jump server is the single controlled entry point for administering a secure zone. A proxy server makes web requests on behalf of users, a load balancer spreads traffic across servers, and a sensor only watches traffic.",
+    "objectiveId": "3.2"
   },
   {
     "id": "sy0701-d3-007",
     "domain": "3.0",
     "objective": "3.2 Given a scenario, apply security principles to secure enterprise infrastructure",
-    "stem": "Public web servers sit in a DMZ; internal app databases stay on a private segment. Why?",
+    "stem": "A hospital has an inline IPS. If the device fails, clinical traffic must keep flowing even though it won't be inspected. Which failure mode should the IPS use?",
     "choices": [
-      "To expose public services while reducing direct exposure of internal systems",
-      "To remove patching duties",
-      "To disable TLS",
-      "To replace IAM"
+      "Failover",
+      "Fail-open",
+      "Active-passive",
+      "Fail-closed"
     ],
-    "answer": "A",
-    "explanation": "DMZs host internet-facing systems without placing core internal assets directly on the internet.",
+    "answer": "B",
+    "explanation": "Fail-open lets traffic through when the device stops working, which puts availability first. Fail-closed blocks everything, the right choice when security matters more than uptime. Failover switches to a standby unit that would keep inspecting traffic, and active-passive is the name for that kind of standby pair.",
     "objectiveId": "3.2"
   },
   {
     "id": "sy0701-d3-008",
     "domain": "3.0",
-    "objective": "3.1 Compare and contrast security implications of different architecture models",
-    "stem": "In IaaS, the provider secures the hypervisor; you misconfigure a security group and expose SSH to the world. Who is primarily responsible for that exposure?",
+    "objective": "3.2 Given a scenario, apply security principles to secure enterprise infrastructure",
+    "stem": "A trading firm wants to detect attacks on its fastest network but can't accept any added delay or blocked connections. How should it deploy the sensor?",
     "choices": [
-      "Only the cloud provider",
-      "The customer for the misconfigured controls in their share of the model",
-      "Nobody — cloud is always secure",
-      "ICANN"
+      "As a forward proxy server",
+      "Inline, with blocking turned on",
+      "Passively, from a network tap",
+      "Inline, set to fail-closed"
     ],
-    "answer": "B",
-    "explanation": "Shared responsibility: customers own their configs, identities, and data protections in IaaS.",
-    "objectiveId": "3.1"
+    "answer": "C",
+    "explanation": "A sensor on a tap sees a copy of the traffic, so it can alert without slowing or stopping anything. Inline devices sit in the path, where they add delay and can block connections, and fail-closed makes an outage worse. A proxy also handles every request itself.",
+    "objectiveId": "3.2"
   },
   {
     "id": "sy0701-d3-009",
     "domain": "3.0",
-    "objective": "3.3 Compare and contrast concepts and strategies to protect data",
-    "stem": "Tools block employees from emailing files with credit card numbers to personal accounts. What capability is this?",
+    "objective": "3.2 Given a scenario, apply security principles to secure enterprise infrastructure",
+    "stem": "Users must prove who they are before a switch port gives them any network access. Which standard provides this?",
     "choices": [
-      "Anycast",
-      "Port mirroring only",
-      "Data loss prevention (DLP)",
-      "Warm site"
+      "802.1X",
+      "802.11ax",
+      "802.1Q",
+      "802.3af"
     ],
-    "answer": "C",
-    "explanation": "DLP detects/prevents sensitive data exfiltration or misuse.",
-    "objectiveId": "3.3"
+    "answer": "A",
+    "explanation": "802.1X is port-based access control: the switch keeps the port closed until the user or device authenticates, usually through RADIUS. 802.1Q tags VLAN traffic, 802.3af delivers power over Ethernet, and 802.11ax is Wi-Fi 6.",
+    "objectiveId": "3.2"
   },
   {
     "id": "sy0701-d3-010",
     "domain": "3.0",
     "objective": "3.2 Given a scenario, apply security principles to secure enterprise infrastructure",
-    "stem": "Unused switch ports in a wiring closet are disabled. What risk does this reduce?",
+    "stem": "An online store keeps seeing SQL injection attempts in requests to its website. Which firewall is the BEST fit to block them?",
     "choices": [
-      "Encryption strength of AES",
-      "DNS TTL values",
-      "Backup frequency",
-      "Unauthorized physical/network attachment on open ports"
+      "Next-generation firewall",
+      "Web application firewall",
+      "Stateful Layer 4 firewall",
+      "Host-based firewall"
     ],
-    "answer": "D",
-    "explanation": "Open unused ports are an easy attach point for rogue devices.",
+    "answer": "B",
+    "explanation": "A web application firewall reads web requests and blocks attacks such as SQL injection. A Layer 4 firewall sees only addresses and ports. A next-generation firewall recognizes applications and users, but a WAF is built for attacks on web apps. A host-based firewall controls one machine's connections.",
     "objectiveId": "3.2"
   },
   {
     "id": "sy0701-d3-011",
     "domain": "3.0",
-    "objective": "3.4 Explain the importance of resilience and recovery in security architecture",
-    "stem": "Leadership says “payroll must be back within 4 hours after an outage.” What did they define?",
+    "objective": "3.2 Given a scenario, apply security principles to secure enterprise infrastructure",
+    "stem": "A company with mostly remote staff wants one cloud service that combines wide-area networking with security such as a secure web gateway and Zero Trust access. Which should it choose?",
     "choices": [
-      "RTO",
-      "RPO",
-      "MTTR for a single disk only",
-      "A honeypot TTL"
+      "UTM",
+      "SASE",
+      "IPSec VPN",
+      "SD-WAN"
     ],
-    "answer": "A",
-    "explanation": "RTO is the maximum acceptable time to restore service.",
-    "objectiveId": "3.4"
+    "answer": "B",
+    "explanation": "SASE delivers networking and security together from the cloud. SD-WAN handles only the networking half. A UTM combines security features in an on-site appliance, and an IPSec VPN only encrypts the connection.",
+    "objectiveId": "3.2"
   },
   {
     "id": "sy0701-d3-012",
     "domain": "3.0",
-    "objective": "3.4 Explain the importance of resilience and recovery in security architecture",
-    "stem": "“We can afford to lose at most 15 minutes of database transactions.” What is this?",
+    "objective": "3.3 Compare and contrast concepts and strategies to protect data",
+    "stem": "A retailer replaces stored card numbers with random values. The real numbers can be looked up only in a separate, locked-down vault. Which method is this?",
     "choices": [
-      "RTO",
-      "RPO",
-      "A SIEM correlation rule",
-      "A CRL lifetime"
+      "Tokenization",
+      "Hashing",
+      "Encryption",
+      "Data masking"
     ],
-    "answer": "B",
-    "explanation": "RPO is how much data (in time) you can afford to lose.",
-    "objectiveId": "3.4"
+    "answer": "A",
+    "explanation": "Tokenization swaps sensitive data for a meaningless stand-in and keeps the original in a vault. Encryption is undone with a key, not a lookup. Hashing can't be reversed, and masking only hides part of a value from view.",
+    "objectiveId": "3.3"
   },
   {
     "id": "sy0701-d3-013",
-    "domain": "2.0",
-    "objective": "2.2 Explain common threat vectors and attack surfaces",
-    "stem": "Which remote administration choice is preferred over Telnet for network devices?",
+    "domain": "3.0",
+    "objective": "3.3 Compare and contrast concepts and strategies to protect data",
+    "stem": "Call center agents see a customer's Social Security number as XXX-XX-4821, though the full number is still in the database. Which method is this?",
     "choices": [
-      "HTTP without TLS",
-      "FTP with cleartext passwords",
-      "SSH",
-      "SNMPv1 with public community everywhere"
+      "Data masking",
+      "Encryption",
+      "Tokenization",
+      "Hashing"
     ],
-    "answer": "C",
-    "explanation": "SSH encrypts management sessions; Telnet/FTP/SNMPv1 often expose credentials or data.",
-    "objectiveId": "2.2"
+    "answer": "A",
+    "explanation": "Masking hides part of a value on screen while the stored data stays the same. Tokenization would replace the stored number itself, hashing would make it unreadable for good, and encryption would scramble all of it until someone used the key.",
+    "objectiveId": "3.3"
   },
   {
     "id": "sy0701-d3-014",
     "domain": "3.0",
-    "objective": "3.2 Given a scenario, apply security principles to secure enterprise infrastructure",
-    "stem": "A load balancer distributes HTTPS traffic across healthy app nodes and removes failed nodes. What security/availability goal does this support?",
+    "objective": "3.3 Compare and contrast concepts and strategies to protect data",
+    "stem": "A company needs to protect card data as it moves between its website and its payment processor. Which is the BEST choice?",
     "choices": [
-      "Confidentiality of AES keys only",
-      "Physical tailgating prevention",
-      "Hash collision resistance of MD5",
-      "Availability and resilience of the application"
+      "Data masking",
+      "TLS encryption",
+      "Database encryption",
+      "Full-disk encryption"
     ],
-    "answer": "D",
-    "explanation": "Load balancing improves availability by spreading load and avoiding single-node failure.",
-    "objectiveId": "3.2"
+    "answer": "B",
+    "explanation": "TLS protects data in transit. Full-disk and database encryption protect data at rest, so the card number would be exposed once it left the server. Masking hides digits on a screen, but the processor needs the full number.",
+    "objectiveId": "3.3"
   },
   {
     "id": "sy0701-d3-015",
     "domain": "3.0",
     "objective": "3.3 Compare and contrast concepts and strategies to protect data",
-    "stem": "A payment system stores a token instead of the raw PAN in application databases. What is the benefit?",
+    "stem": "A U.S. company stores customer records in a Frankfurt data center and learns that German law applies to them because of where they're kept. Which concept is this?",
     "choices": [
-      "Reduced exposure of sensitive primary account numbers in app systems",
-      "Larger plaintext PANs everywhere",
-      "Weaker access control",
-      "Open FTP of card data"
+      "Data classification",
+      "Data ownership",
+      "Data retention",
+      "Data sovereignty"
     ],
-    "answer": "A",
-    "explanation": "Tokenization replaces sensitive values with surrogates, reducing breach impact in app DBs.",
+    "answer": "D",
+    "explanation": "Data sovereignty means data is subject to the laws of the country where it's stored. Retention is how long you keep it, ownership is who is accountable for it, and classification is how sensitive it is.",
     "objectiveId": "3.3"
   },
   {
     "id": "sy0701-d3-016",
     "domain": "3.0",
-    "objective": "3.2 Given a scenario, apply security principles to secure enterprise infrastructure",
-    "stem": "East-west traffic between workloads is limited by identity-aware policies, not just a flat VLAN. What concept is this?",
+    "objective": "3.4 Explain the importance of resilience and recovery in security architecture",
+    "stem": "A recovery site already has servers and network links, but someone must load recent backups before it can take over. Which type of site is it?",
     "choices": [
-      "Open mail relay",
-      "Microsegmentation",
-      "MAC flooding",
-      "Cold aisle containment only"
+      "Hot site",
+      "Colocation site",
+      "Cold site",
+      "Warm site"
     ],
-    "answer": "B",
-    "explanation": "Microsegmentation applies fine-grained controls between workloads to limit lateral movement.",
-    "objectiveId": "3.2"
+    "answer": "D",
+    "explanation": "A warm site has the equipment ready but not the current data. A hot site is kept up to date and can take over almost at once, and a cold site is mostly empty space with power and cooling. A colocation site is rented space in a shared data center, which says nothing about how ready it is.",
+    "objectiveId": "3.4"
   },
   {
     "id": "sy0701-d3-017",
-    "domain": "2.0",
-    "objective": "2.3 Explain various types of vulnerabilities",
-    "stem": "Critical authentication uses two vendors’ solutions so one zero-day cannot take down all MFA. What risk idea is this addressing?",
+    "domain": "3.0",
+    "objective": "3.4 Explain the importance of resilience and recovery in security architecture",
+    "stem": "A database must be recoverable to any point in time, even between nightly backups. Which technique records every change as it happens so this is possible?",
     "choices": [
-      "Removing all monitoring",
-      "Disabling patches",
-      "Monoculture / lack of diversity risk",
-      "Sharing root passwords"
+      "Journaling",
+      "Replication",
+      "Snapshots",
+      "Full backups"
     ],
-    "answer": "C",
-    "explanation": "Diversity reduces systemic risk from a single shared vulnerability class.",
-    "objectiveId": "2.3"
+    "answer": "A",
+    "explanation": "A journal logs each change, so you can restore a backup and replay the journal up to the moment you need. Snapshots and full backups capture only set points in time. Replication keeps a live copy, so a bad change gets copied too.",
+    "objectiveId": "3.4"
   },
   {
     "id": "sy0701-d3-018",
     "domain": "3.0",
-    "objective": "3.2 Given a scenario, apply security principles to secure enterprise infrastructure",
-    "stem": "Two office networks encrypt traffic across the internet between firewalls. What is this typically called?",
+    "objective": "3.4 Explain the importance of resilience and recovery in security architecture",
+    "stem": "A company runs its recovery site at the same time as production and compares the results. Users stay on production the whole time. Which type of test is this?",
     "choices": [
-      "A reverse proxy for browsers only",
-      "A cold site",
-      "A honeynet",
-      "A site-to-site VPN"
+      "Failover test",
+      "Simulation",
+      "Parallel processing",
+      "Tabletop exercise"
     ],
-    "answer": "D",
-    "explanation": "Site-to-site VPNs protect traffic between networks over untrusted links.",
-    "objectiveId": "3.2"
+    "answer": "C",
+    "explanation": "In parallel processing both sites run together, so nothing is at risk if the recovery site gets it wrong. A failover test actually moves users over. A tabletop exercise is a discussion, and a simulation acts out a scenario without running real workloads side by side.",
+    "objectiveId": "3.4"
   },
   {
     "id": "sy0701-d3-019",
     "domain": "3.0",
-    "objective": "3.3 Compare and contrast concepts and strategies to protect data",
-    "stem": "APIs between microservices use mTLS. What does this primarily protect?",
+    "objective": "3.4 Explain the importance of resilience and recovery in security architecture",
+    "stem": "Two database servers work as one system and share storage. If one fails, the other takes over its work automatically. Which design is this?",
     "choices": [
-      "Data in transit authenticity/encryption between services",
-      "Badge printer toner levels",
-      "Tape rotation labels",
-      "Desktop wallpaper compliance"
+      "Geographic dispersion",
+      "Clustering",
+      "Platform diversity",
+      "Load balancing"
     ],
-    "answer": "A",
-    "explanation": "mTLS protects and authenticates service-to-service traffic in transit.",
-    "objectiveId": "3.3"
+    "answer": "B",
+    "explanation": "Clustered servers act as a single system and cover for each other. Load balancing spreads requests across separate servers that don't need to know about each other. Platform diversity uses different technologies, and geographic dispersion puts sites far apart.",
+    "objectiveId": "3.4"
   },
   {
     "id": "sy0701-d3-020",
-    "domain": "2.0",
-    "objective": "2.5 Explain the purpose of mitigation techniques used to secure the enterprise",
-    "stem": "Devices must pass antivirus and patch posture checks before joining the corporate SSID. What capability is this closest to?",
+    "domain": "3.0",
+    "objective": "3.4 Explain the importance of resilience and recovery in security architecture",
+    "stem": "When the power fails, a data center's generator takes about 15 seconds to start, and the servers crash in that gap. Which would BEST fix this?",
     "choices": [
-      "Open guest VLAN bridging to DC",
-      "Network access control / posture-based admission",
-      "Disabling 802.1X",
-      "SNMP write on all printers"
+      "Dual power supplies",
+      "Second generator",
+      "Larger fuel reserve",
+      "Battery-backed UPS"
     ],
-    "answer": "B",
-    "explanation": "NAC can admit devices based on policy and health/posture.",
-    "objectiveId": "2.5"
+    "answer": "D",
+    "explanation": "A UPS runs on batteries and carries the load instantly until the generator is ready. A second generator would have the same startup delay. Dual power supplies protect against a failed unit or circuit, not a building-wide outage, and more fuel only affects how long the generator lasts.",
+    "objectiveId": "3.4"
   },
   {
     "id": "sy0701-d4-001",
-    "domain": "2.0",
-    "objective": "2.3 Explain various types of vulnerabilities",
-    "stem": "Why is a current asset inventory foundational for vulnerability management?",
+    "domain": "4.0",
+    "objective": "4.1 Given a scenario, apply common security techniques to computing resources",
+    "stem": "A company buys phones for its sales team, keeps ownership and control of them, and allows personal calls and apps. Which deployment model is this?",
     "choices": [
-      "Inventories replace the need for MFA",
-      "Inventories disable SIEM",
-      "You cannot prioritize what you do not know you have",
-      "Inventories are only for finance branding"
+      "CYOD",
+      "COPE",
+      "BYOD",
+      "MDM"
     ],
-    "answer": "C",
-    "explanation": "You cannot patch/monitor assets that are unknown — inventory underpins VM and IR.",
-    "objectiveId": "2.3"
+    "answer": "B",
+    "explanation": "COPE stands for corporate-owned, personally enabled. With BYOD the employee owns the phone. With CYOD the employee chooses from a list of approved devices. MDM is the software that manages phones, not a deployment model.",
+    "objectiveId": "4.1"
   },
   {
     "id": "sy0701-d4-002",
-    "domain": "2.0",
-    "objective": "2.3 Explain various types of vulnerabilities",
-    "stem": "A critical CVE hits your internet-facing VPN concentrator. What should happen first operationally?",
+    "domain": "4.0",
+    "objective": "4.1 Given a scenario, apply common security techniques to computing resources",
+    "stem": "An office wants each employee to sign in to Wi-Fi with their own account, so one person's access can be removed without changing everyone's password. Which setup does this?",
     "choices": [
-      "Wait for the next annual pen test only",
-      "Post the private key online",
-      "Disable monitoring to reduce tickets",
-      "Assess exposure and apply vendor mitigation/patch urgently with change control as appropriate"
+      "WPA3-Personal with SAE",
+      "WPA3-Enterprise with RADIUS",
+      "Open Wi-Fi with a captive portal",
+      "WPA2-Personal with a long passphrase"
     ],
-    "answer": "D",
-    "explanation": "Critical exposed vulns need rapid risk reduction — patch/mitigate and validate.",
-    "objectiveId": "2.3"
+    "answer": "B",
+    "explanation": "Enterprise mode checks each person's account through a RADIUS server. Personal mode uses one shared password, even with WPA3 and SAE, and a longer WPA2 passphrase is still shared. A captive portal shows a web page before access but doesn't encrypt open Wi-Fi traffic.",
+    "objectiveId": "4.1"
   },
   {
     "id": "sy0701-d4-003",
     "domain": "4.0",
-    "objective": "4.4 Explain security alerting and monitoring concepts and tools",
-    "stem": "What is the primary purpose of a SIEM?",
+    "objective": "4.1 Given a scenario, apply common security techniques to computing resources",
+    "stem": "Before installing Wi-Fi in a new building, a team wants to find the best spots for access points and avoid dead zones. What should it do FIRST?",
     "choices": [
-      "Aggregate/correlate security logs and alerts for detection and investigation",
-      "Design marketing logos",
-      "Replace all firewalls permanently",
-      "Issue parking permits"
+      "Maximize transmit power",
+      "Perform a site survey",
+      "Set up a RADIUS server",
+      "Configure WPA3 encryption"
     ],
-    "answer": "A",
-    "explanation": "SIEMs centralize log analysis and alerting for security operations.",
-    "objectiveId": "4.4"
+    "answer": "B",
+    "explanation": "A site survey measures walls, interference and signal strength, and the results are often drawn as a heat map. WPA3 and RADIUS protect the connection but don't help with placement. Maximum power adds interference and pushes the signal outside the building.",
+    "objectiveId": "4.1"
   },
   {
     "id": "sy0701-d4-004",
     "domain": "4.0",
-    "objective": "4.5 Given a scenario, modify enterprise capabilities to enhance security",
-    "stem": "How does an IPS typically differ from an IDS?",
+    "objective": "4.1 Given a scenario, apply common security techniques to computing resources",
+    "stem": "A developer wants to find insecure code before the application is ever run. Which should she use?",
     "choices": [
-      "IPS only stores backups",
-      "IPS can block/prevent malicious traffic inline; IDS mainly detects/alerts",
-      "IDS can never alert",
-      "IPS is physical locks only"
+      "Static analysis",
+      "Application sandboxing",
+      "Dynamic analysis",
+      "Code signing"
     ],
-    "answer": "B",
-    "explanation": "IPS is inline preventive; IDS is typically detect/alert oriented.",
-    "objectiveId": "4.5"
+    "answer": "A",
+    "explanation": "Static analysis reads the source code without running it. Dynamic analysis tests the application while it runs, and sandboxing runs software in an isolated space. Code signing proves who published the code and that it hasn't changed, not that it's safe.",
+    "objectiveId": "4.1"
   },
   {
     "id": "sy0701-d4-005",
     "domain": "4.0",
-    "objective": "4.6 Given a scenario, implement and maintain identity and access management",
-    "stem": "A help-desk tech needs password resets but not domain admin. What principle applies?",
+    "objective": "4.2 Explain the security implications of proper hardware, software, and data asset management",
+    "stem": "A company is donating working laptops to a school. The old data must be unrecoverable, and the drives must still work. Which should it use?",
     "choices": [
-      "Grant Domain Admins for convenience",
-      "Share the break-glass account daily",
-      "Least privilege — only permissions required for the role",
-      "Disable auditing for speed"
+      "Degaussing",
+      "Quick format",
+      "Sanitization",
+      "Shredding"
     ],
     "answer": "C",
-    "explanation": "Least privilege minimizes unnecessary access and blast radius.",
-    "objectiveId": "4.6"
+    "explanation": "Sanitization wipes the data so the drive can be reused safely. Shredding destroys the drive, and degaussing usually ruins a modern hard drive and does nothing to an SSD. A quick format clears only the index, so files can often be recovered.",
+    "objectiveId": "4.2"
   },
   {
     "id": "sy0701-d4-006",
-    "domain": "1.0",
-    "objective": "1.2 Summarize fundamental security concepts",
-    "stem": "Why does MFA reduce account takeover risk even if a password is phished?",
+    "domain": "4.0",
+    "objective": "4.2 Explain the security implications of proper hardware, software, and data asset management",
+    "stem": "An outside vendor shreds a bank's failed hard drives. Which document should the bank keep to show auditors that the job was done?",
     "choices": [
-      "It shortens passwords",
-      "It removes all authorization checks",
-      "It disables TLS",
-      "Attackers still need another factor they do not have"
+      "Certificate of destruction",
+      "Chain of custody form",
+      "Data retention schedule",
+      "Nondisclosure agreement"
     ],
-    "answer": "D",
-    "explanation": "Additional factors (app/push/hardware/passkey) block password-only takeover — phishing-resistant factors are even stronger.",
-    "objectiveId": "1.2"
+    "answer": "A",
+    "explanation": "A certificate of destruction records what was destroyed, when and how. A chain of custody form shows who handled the drives, not what finally happened to them. A nondisclosure agreement covers secrecy, and a retention schedule says how long to keep data.",
+    "objectiveId": "4.2"
   },
   {
     "id": "sy0701-d4-007",
     "domain": "4.0",
-    "objective": "4.6 Given a scenario, implement and maintain identity and access management",
-    "stem": "Admins elevate to privileged roles only for a timed change window, then access expires. What pattern is this?",
+    "objective": "4.3 Explain various activities associated with vulnerability management",
+    "stem": "A scan returns four findings. Which should be fixed FIRST?",
     "choices": [
-      "Just-in-time (JIT) / time-bound privileged access",
-      "Standing permanent Domain Admin for everyone",
-      "Removing all audit logs",
-      "Using one shared root password"
+      "CVSS 5.3 on a public web server, no known exploit",
+      "CVSS 7.5 on an internal print server",
+      "CVSS 8.1 on a public web server, exploit in use",
+      "CVSS 9.8 on a lab machine with no network access"
     ],
-    "answer": "A",
-    "explanation": "JIT reduces standing privilege exposure.",
-    "objectiveId": "4.6"
+    "answer": "C",
+    "explanation": "Priority depends on more than the score. A flaw on a public server that attackers are already using is the most urgent. The 9.8 scores higher, but a lab machine with no network access is hard to reach. The 7.5 is internal, and the 5.3 is less severe with no known exploit.",
+    "objectiveId": "4.3"
   },
   {
     "id": "sy0701-d4-008",
     "domain": "4.0",
-    "objective": "4.7 Explain the importance of automation and orchestration related to secure operations",
-    "stem": "Playbooks automatically isolate hosts and open tickets when EDR severity is critical. What platform type enables this orchestration?",
+    "objective": "4.3 Explain various activities associated with vulnerability management",
+    "stem": "A scanner reports that a server is missing a patch. The administrator checks and confirms the patch is installed. What is this result called?",
     "choices": [
-      "A cold site",
-      "SOAR",
-      "A CRL",
-      "A wallpaper GPO only"
+      "False negative",
+      "True positive",
+      "False positive",
+      "True negative"
     ],
-    "answer": "B",
-    "explanation": "SOAR orchestrates automated response across security tools.",
-    "objectiveId": "4.7"
+    "answer": "C",
+    "explanation": "A false positive reports a problem that isn't there. A false negative is the more dangerous opposite: a real flaw the scanner missed. A true positive and a true negative are both correct results.",
+    "objectiveId": "4.3"
   },
   {
     "id": "sy0701-d4-009",
     "domain": "4.0",
-    "objective": "4.8 Explain appropriate incident response activities",
-    "stem": "Which sequence best matches a standard incident response lifecycle?",
+    "objective": "4.3 Explain various activities associated with vulnerability management",
+    "stem": "An administrator has just patched a critical flaw on 40 servers. What is the BEST way to confirm the flaw is gone?",
     "choices": [
-      "Only billing and marketing",
-      "Buy tools → ignore evidence → hope",
-      "Preparation → detection/analysis → containment → eradication → recovery → lessons learned",
-      "Delete logs → rebuild → delete logs again"
+      "Reboot the servers",
+      "Rescan the servers",
+      "Review the patch notes",
+      "Check the change ticket"
     ],
-    "answer": "C",
-    "explanation": "Standard IR phases keep response consistent and improve over time via lessons learned.",
-    "objectiveId": "4.8"
+    "answer": "B",
+    "explanation": "A rescan tests whether the flaw can still be found. A reboot may be needed to finish installing a patch, but it proves nothing. Patch notes say what should be fixed, and a change ticket says what someone planned to do.",
+    "objectiveId": "4.3"
   },
   {
     "id": "sy0701-d4-010",
     "domain": "4.0",
-    "objective": "4.8 Explain appropriate incident response activities",
-    "stem": "During ransomware, responders disable SMB shares and isolate affected VLANs. What IR phase is this primarily?",
+    "objective": "4.3 Explain various activities associated with vulnerability management",
+    "stem": "A manager wants a standard way to compare how severe different vulnerabilities are, on a scale from 0 to 10. Which should the team use?",
     "choices": [
-      "Lessons learned only",
-      "Procurement",
-      "Badge enrollment",
-      "Containment"
+      "CVSS",
+      "CVE",
+      "SIEM",
+      "SCAP"
     ],
-    "answer": "D",
-    "explanation": "Stopping spread and limiting damage is containment.",
-    "objectiveId": "4.8"
+    "answer": "A",
+    "explanation": "CVSS scores severity from 0 to 10. A CVE is the ID number of one specific vulnerability. SCAP is a set of standards for automating security checks, and a SIEM collects and analyzes logs.",
+    "objectiveId": "4.3"
   },
   {
     "id": "sy0701-d4-011",
     "domain": "4.0",
-    "objective": "4.9 Given a scenario, use data sources to support an investigation",
-    "stem": "Which data source is most essential for investigating a suspected account compromise?",
+    "objective": "4.4 Explain security alerting and monitoring concepts and tools",
+    "stem": "One SIEM rule fires 3,000 times a day because of a normal nightly backup, and analysts have started ignoring it. What is the BEST response?",
     "choices": [
-      "Relevant authentication, endpoint, and cloud audit logs",
-      "Coffee purchase history",
-      "Desk plant height",
-      "Screensaver choice"
+      "Send the alerts to a shared mailbox",
+      "Disable the rule until next quarter",
+      "Tune the rule to exclude the backup",
+      "Raise the rule's severity to critical"
     ],
-    "answer": "A",
-    "explanation": "Auth/endpoint/cloud logs are core investigative evidence.",
-    "objectiveId": "4.9"
+    "answer": "C",
+    "explanation": "Tuning removes the noise while the rule keeps watching for real attacks. Disabling it creates a blind spot, a higher severity makes the noise louder, and a shared mailbox just moves the problem.",
+    "objectiveId": "4.4"
   },
   {
     "id": "sy0701-d4-012",
     "domain": "4.0",
-    "objective": "4.5 Given a scenario, modify enterprise capabilities to enhance security",
-    "stem": "What does endpoint detection and response (EDR) focus on?",
+    "objective": "4.4 Explain security alerting and monitoring concepts and tools",
+    "stem": "A team wants to see which hosts communicated, when, and how much data they exchanged, without storing the contents. Which source fits BEST?",
     "choices": [
-      "Only spam subject lines",
-      "Detecting, investigating, and helping respond to threats on endpoints",
-      "Replacing physical locks",
-      "CDN caching"
+      "Antivirus logs",
+      "Packet captures",
+      "SNMP traps",
+      "NetFlow records"
     ],
-    "answer": "B",
-    "explanation": "EDR provides deep endpoint visibility and response actions.",
-    "objectiveId": "4.5"
+    "answer": "D",
+    "explanation": "NetFlow records a summary of each conversation: who, when and how much. A packet capture also keeps the contents, which takes far more storage. SNMP traps are alerts sent by devices, and antivirus logs cover files, not connections.",
+    "objectiveId": "4.4"
   },
   {
     "id": "sy0701-d4-013",
     "domain": "4.0",
-    "objective": "4.6 Given a scenario, implement and maintain identity and access management",
-    "stem": "Users sign in once to an IdP and access multiple apps via federation. What is this?",
+    "objective": "4.4 Explain security alerting and monitoring concepts and tools",
+    "stem": "A company uses scanners from three vendors and wants them all to check systems against the same baseline in the same format. Which standard makes this possible?",
     "choices": [
-      "Disabling encryption",
-      "Removing authorization",
-      "Single sign-on (SSO)",
-      "Open SMTP relay"
+      "SNMP",
+      "STIX",
+      "SCAP",
+      "SAML"
     ],
     "answer": "C",
-    "explanation": "SSO centralizes authentication through an identity provider.",
-    "objectiveId": "4.6"
+    "explanation": "SCAP is a common language for security checks, so different tools can read the same benchmarks. SNMP monitors network devices, SAML passes sign-in information between organizations, and STIX describes threat intelligence.",
+    "objectiveId": "4.4"
   },
   {
     "id": "sy0701-d4-014",
-    "domain": "2.0",
-    "objective": "2.3 Explain various types of vulnerabilities",
-    "stem": "A vulnerability scanner reports many findings. What is still required?",
+    "domain": "4.0",
+    "objective": "4.5 Given a scenario, modify enterprise capabilities to enhance security",
+    "stem": "A company already publishes SPF and DKIM records. It now wants to tell other mail servers to reject messages that fail those checks. What should it add?",
     "choices": [
-      "Nothing — scanners never false-positive",
-      "Deleting the asset inventory",
-      "Disabling the scanner permanently",
-      "Human prioritization, validation, and remediation tracking"
+      "A DMARC policy",
+      "An MX record",
+      "A reverse DNS record",
+      "An email gateway"
     ],
-    "answer": "D",
-    "explanation": "Scanners find candidates; people prioritize and fix based on risk.",
-    "objectiveId": "2.3"
+    "answer": "A",
+    "explanation": "DMARC builds on SPF and DKIM by telling receivers what to do with failures: nothing, quarantine or reject. An MX record says where to deliver mail, and reverse DNS maps an address to a name. An email gateway filters the company's own mail, not what other servers accept.",
+    "objectiveId": "4.5"
   },
   {
     "id": "sy0701-d4-015",
     "domain": "4.0",
     "objective": "4.5 Given a scenario, modify enterprise capabilities to enhance security",
-    "stem": "A firewall denies all traffic by default and only allows explicitly approved rules. What posture is this?",
+    "stem": "A security team needs an alert whenever a server's critical binaries or settings are altered, even by an administrator. Which tool does this?",
     "choices": [
-      "Default deny / implicit deny",
-      "Default allow",
-      "Open relay",
-      "Anycast-only"
+      "Network access control",
+      "Privileged access management",
+      "Data loss prevention",
+      "File integrity monitoring"
     ],
-    "answer": "A",
-    "explanation": "Default deny is foundational secure firewall design.",
+    "answer": "D",
+    "explanation": "File integrity monitoring compares files with a known good hash and alerts on any change. Data loss prevention watches for sensitive data leaving, network access control decides which devices may connect, and privileged access management controls who gets admin rights, not what changes on disk.",
     "objectiveId": "4.5"
   },
   {
     "id": "sy0701-d4-016",
     "domain": "4.0",
-    "objective": "4.8 Explain appropriate incident response activities",
-    "stem": "Before analyzing a disk image, an analyst records SHA-256 hashes and maintains chain-of-custody forms. Why?",
+    "objective": "4.5 Given a scenario, modify enterprise capabilities to enhance security",
+    "stem": "The public must reach a web server at 10.0.5.20 over HTTPS and nothing else. Which firewall rule should be added above the default deny?",
     "choices": [
-      "To make the image prettier",
-      "To preserve and prove evidence integrity for investigations/legal use",
-      "To delete timestamps",
-      "To reformat faster"
+      "Allow any to 10.0.5.20 on TCP 443",
+      "Allow any to 10.0.5.20 on all ports",
+      "Allow 10.0.5.20 to any on TCP 443",
+      "Allow any to 10.0.5.20 on TCP 80"
     ],
-    "answer": "B",
-    "explanation": "Hashing and custody protect evidentiary integrity.",
-    "objectiveId": "4.8"
+    "answer": "A",
+    "explanation": "HTTPS uses TCP 443, and the traffic goes from anyone to the server. Port 80 is unencrypted HTTP. Allowing 10.0.5.20 to any would let the server browse out instead of letting visitors in, and opening all ports ignores the \"nothing else\" requirement.",
+    "objectiveId": "4.5"
   },
   {
     "id": "sy0701-d4-017",
     "domain": "4.0",
-    "objective": "4.6 Given a scenario, implement and maintain identity and access management",
-    "stem": "An employee leaves but their VPN and SaaS accounts remain active for weeks. What risk does this create?",
+    "objective": "4.5 Given a scenario, modify enterprise capabilities to enhance security",
+    "stem": "A tool learns each employee's normal habits. It then flags an accountant who downloads 10,000 files at midnight using her valid login. Which capability is this?",
     "choices": [
-      "Stronger MFA",
-      "Faster Wi-Fi",
-      "Orphaned accounts that can be abused",
-      "Better backups"
+      "Network access control",
+      "File integrity monitoring",
+      "User behavior analytics",
+      "Data loss prevention"
     ],
     "answer": "C",
-    "explanation": "Stale accounts are a common insider and attacker pathway — deprovision promptly.",
-    "objectiveId": "4.6"
+    "explanation": "User behavior analytics compares activity with a person's normal pattern, so it can catch a stolen account or an insider with a valid login. Data loss prevention looks at the content being moved, not at habits. File integrity monitoring watches for changed files, and network access control checks devices as they connect.",
+    "objectiveId": "4.5"
   },
   {
     "id": "sy0701-d4-018",
     "domain": "4.0",
-    "objective": "4.4 Explain security alerting and monitoring concepts and tools",
-    "stem": "Analysts ignore the SIEM because of thousands of low-value alerts daily. What should improve?",
+    "objective": "4.5 Given a scenario, modify enterprise capabilities to enhance security",
+    "stem": "An audit finds that an application looks up users over LDAP in cleartext. Which change fixes this while keeping the same directory?",
     "choices": [
-      "Turn off all detection forever",
-      "Email every syslog line to everyone",
-      "Ignore confirmed true positives",
-      "Alert tuning, severity prioritization, and noise reduction"
+      "Switch to LDAP on port 3268",
+      "Switch to LDAPS on port 636",
+      "Switch to SNMPv3 on port 161",
+      "Switch to SFTP on port 22"
     ],
-    "answer": "D",
-    "explanation": "Tuning reduces alert fatigue so real incidents get attention.",
-    "objectiveId": "4.4"
+    "answer": "B",
+    "explanation": "LDAPS wraps directory lookups in TLS and normally uses port 636. Port 3268 is Microsoft's global catalog, which is still cleartext LDAP. SFTP transfers files and SNMPv3 manages network devices, so neither replaces a directory lookup.",
+    "objectiveId": "4.5"
   },
   {
     "id": "sy0701-d4-019",
     "domain": "4.0",
-    "objective": "4.5 Given a scenario, modify enterprise capabilities to enhance security",
-    "stem": "Security blocks resolution of domains on a threat intel blocklist. What control is this?",
+    "objective": "4.6 Given a scenario, implement and maintain identity and access management",
+    "stem": "Access to payroll is granted only if the user works in Finance, is on a managed laptop and connects during business hours. Which access control model is this?",
     "choices": [
-      "DNS filtering / protective DNS",
-      "USB port locks only",
-      "Disk encryption keys",
-      "Physical mantraps"
+      "Attribute-based",
+      "Discretionary",
+      "Mandatory",
+      "Role-based"
     ],
     "answer": "A",
-    "explanation": "DNS controls can prevent clients from resolving known-bad domains.",
-    "objectiveId": "4.5"
+    "explanation": "Attribute-based access control weighs several facts about the user, device and situation. Role-based control would look only at the job role. With discretionary control the file's owner decides, and mandatory control compares classification labels with clearances.",
+    "objectiveId": "4.6"
   },
   {
     "id": "sy0701-d4-020",
     "domain": "4.0",
-    "objective": "4.8 Explain appropriate incident response activities",
-    "stem": "Analysts proactively search for stealthy persistence using hypotheses, not only waiting for SIEM alerts. What is this?",
+    "objective": "4.6 Given a scenario, implement and maintain identity and access management",
+    "stem": "An employee signs in to her company's identity provider and opens a partner's web app with no second login. The app trusts a signed XML assertion. Which standard is in use?",
     "choices": [
-      "Random reboots",
-      "Threat hunting",
-      "Buying chairs",
-      "Disabling EDR"
+      "SAML",
+      "RADIUS",
+      "LDAP",
+      "OAuth"
     ],
-    "answer": "B",
-    "explanation": "Hunting is proactive search beyond automated alerts.",
-    "objectiveId": "4.8"
+    "answer": "A",
+    "explanation": "SAML passes signed XML assertions between an identity provider and an application, which makes single sign-on across companies possible. OAuth lets an app act on a user's behalf with access tokens. LDAP queries a directory, and RADIUS handles network logins.",
+    "objectiveId": "4.6"
   },
   {
     "id": "sy0701-d4-021",
     "domain": "4.0",
-    "objective": "4.2 Explain the security implications of proper hardware, software, and data asset management",
-    "stem": "Decommissioned disks with customer data must leave the facility. What is required?",
+    "objective": "4.6 Given a scenario, implement and maintain identity and access management",
+    "stem": "Which sign-in method is true multifactor authentication?",
     "choices": [
-      "Toss in regular trash",
-      "Email files to personal accounts first",
-      "Sanitization/destruction per policy (wipe/degauss/shred)",
-      "Post drives on a forum"
+      "Smart card and security key",
+      "Smart card and PIN",
+      "Fingerprint and face scan",
+      "Password and PIN"
     ],
-    "answer": "C",
-    "explanation": "Media sanitization prevents data remanence after disposal.",
-    "objectiveId": "4.2"
+    "answer": "B",
+    "explanation": "Multifactor means different kinds of factors. A smart card is something you have, and a PIN is something you know. A password and PIN are both things you know, a fingerprint and face are both things you are, and a smart card and security key are both things you have.",
+    "objectiveId": "4.6"
   },
   {
     "id": "sy0701-d4-022",
-    "domain": "1.0",
-    "objective": "1.2 Summarize fundamental security concepts",
-    "stem": "Why are passkeys/WebAuthn often stronger against phishing than SMS OTP?",
+    "domain": "4.0",
+    "objective": "4.6 Given a scenario, implement and maintain identity and access management",
+    "stem": "An administrator normally uses a standard account. After approval, she gets elevated rights for one hour, and then they're removed automatically. Which does this describe?",
     "choices": [
-      "They reuse SMS forever",
-      "They share PINs in Slack",
-      "They disable TLS",
-      "They use phishing-resistant cryptographic auth bound to the real site"
+      "Password vaulting",
+      "Role-based access control",
+      "Just-in-time permissions",
+      "Time-of-day restrictions"
     ],
-    "answer": "D",
-    "explanation": "Origin-bound public-key auth resists classic phishing that steals OTPs/passwords.",
-    "objectiveId": "1.2"
+    "answer": "C",
+    "explanation": "Just-in-time permissions exist only while they're needed, so a stolen admin account is far less useful. Time-of-day restrictions limit when any account can sign in. Password vaulting stores credentials, and role-based access control would give her the rights all the time.",
+    "objectiveId": "4.6"
   },
   {
     "id": "sy0701-d4-023",
-    "domain": "3.0",
-    "objective": "3.2 Given a scenario, apply security principles to secure enterprise infrastructure",
-    "stem": "Unknown devices are placed in a quarantine VLAN until registered. What capability supports this?",
+    "domain": "4.0",
+    "objective": "4.6 Given a scenario, implement and maintain identity and access management",
+    "stem": "Every quarter, managers review a list of their staff and confirm that each person still needs the access they have. What is this called?",
     "choices": [
-      "Network access control",
-      "Open wireless bridging to DC",
-      "Disabling DHCP",
-      "SNMPv1 write"
+      "Attestation",
+      "Provisioning",
+      "Federation",
+      "Identity proofing"
     ],
     "answer": "A",
-    "explanation": "NAC can quarantine or admit based on registration/posture.",
-    "objectiveId": "3.2"
+    "explanation": "Attestation is a formal confirmation that access is still right. It catches rights that pile up as people change jobs. Identity proofing verifies who someone is before an account is created, provisioning creates the account, and federation links identity systems across organizations.",
+    "objectiveId": "4.6"
   },
   {
     "id": "sy0701-d4-024",
     "domain": "4.0",
-    "objective": "4.8 Explain appropriate incident response activities",
-    "stem": "The SOC uses a documented step-by-step ransomware response guide. What is that document?",
+    "objective": "4.7 Explain the importance of automation and orchestration related to secure operations",
+    "stem": "A company wants any cloud deployment that creates a public storage bucket to be blocked automatically, no matter who runs it. Which automation use case is this?",
     "choices": [
-      "A stock tip sheet",
-      "An IR playbook",
-      "A shared VPN password list",
-      "A wallpaper catalog"
+      "Escalation",
+      "Ticket creation",
+      "User provisioning",
+      "Guard rails"
     ],
-    "answer": "B",
-    "explanation": "Playbooks standardize effective incident response.",
-    "objectiveId": "4.8"
+    "answer": "D",
+    "explanation": "Guard rails are automated limits that stop unsafe changes before they happen. Ticket creation and escalation would tell people about the bucket after the fact, and user provisioning manages accounts.",
+    "objectiveId": "4.7"
   },
   {
     "id": "sy0701-d4-025",
     "domain": "4.0",
-    "objective": "4.6 Given a scenario, implement and maintain identity and access management",
-    "stem": "All Domain Admin sessions are recorded and alert on anomalous use. What is the goal?",
+    "objective": "4.7 Explain the importance of automation and orchestration related to secure operations",
+    "stem": "One script creates every new user account. When its server goes down, nobody can be onboarded for three days. Which automation risk does this show?",
     "choices": [
-      "Hide admin activity",
-      "Remove MFA",
-      "Detect and deter misuse of powerful accounts",
-      "Disable logging"
+      "Technical debt",
+      "Excessive complexity",
+      "Single point of failure",
+      "Increased upfront cost"
     ],
     "answer": "C",
-    "explanation": "Monitoring privileged sessions detects abuse of high-risk accounts.",
-    "objectiveId": "4.6"
+    "explanation": "When everything depends on one component, its failure stops everything. Technical debt is the future cost of quick shortcuts. Cost and complexity are real trade-offs of automation, but they aren't what stopped the onboarding.",
+    "objectiveId": "4.7"
   },
   {
     "id": "sy0701-d4-026",
     "domain": "4.0",
-    "objective": "4.3 Explain various activities associated with vulnerability management",
-    "stem": "Two vulns score similarly, but one is internet-exposed with known exploit code. How should priority generally lean?",
+    "objective": "4.8 Explain appropriate incident response activities",
+    "stem": "Analysts confirm that ransomware is spreading from one laptop. What is the BEST next step?",
     "choices": [
-      "Fix the internal-only theoretical issue first always",
-      "Ignore both",
-      "Disable the scanner",
-      "Prioritize the exposed, exploitable issue first"
+      "Restore its files from backup",
+      "Disconnect it from the network",
+      "Power it off immediately",
+      "Reimage it with a clean build"
     ],
-    "answer": "D",
-    "explanation": "Exposure + exploitability drive urgency beyond raw CVSS alone.",
-    "objectiveId": "4.3"
+    "answer": "B",
+    "explanation": "Containment comes first, and disconnecting the laptop stops the spread while keeping the evidence. To power it off also stops the spread but wipes the memory, so that's the fallback when you can't disconnect. Reimaging is eradication and restoring files is recovery, and both come later.",
+    "objectiveId": "4.8"
   },
   {
     "id": "sy0701-d4-027",
     "domain": "4.0",
     "objective": "4.8 Explain appropriate incident response activities",
-    "stem": "Leadership walks through a ransomware scenario verbally without touching production. What exercise is this?",
+    "stem": "A forensic analyst reaches a compromised server that is still running. Which evidence should be collected FIRST?",
     "choices": [
-      "A tabletop exercise",
-      "A full production failover with no plan",
-      "Disk degaussing",
-      "Port scanning the Internet blindly"
+      "Archived system logs",
+      "Image of the hard drive",
+      "Contents of memory",
+      "Last night's backup"
     ],
-    "answer": "A",
-    "explanation": "Tabletops validate IR plans and decision-making without production impact.",
+    "answer": "C",
+    "explanation": "Collect the most volatile evidence first. Memory disappears when the power goes off, along with running processes, network connections and sometimes encryption keys. The hard drive, archived logs and backup will still be there afterward.",
     "objectiveId": "4.8"
   },
   {
     "id": "sy0701-d4-028",
-    "domain": "2.0",
-    "objective": "2.1 Compare and contrast common threat actors and motivations",
-    "stem": "Access to email from unmanaged devices is blocked unless a compliant laptop is used. What IAM pattern is this?",
+    "domain": "4.0",
+    "objective": "4.8 Explain appropriate incident response activities",
+    "stem": "A lawsuit is expected, so the legal team orders staff to stop deleting any email about a project, even if the normal schedule says to delete it. What is this order called?",
     "choices": [
-      "Open relay",
-      "Conditional / risk-based access policy",
-      "MAC flooding",
-      "Cold site"
+      "Legal hold",
+      "Chain of custody",
+      "E-discovery",
+      "Data retention policy"
     ],
-    "answer": "B",
-    "explanation": "Conditional access ties authorization to context like device compliance.",
-    "objectiveId": "2.1"
+    "answer": "A",
+    "explanation": "A legal hold pauses normal deletion to protect possible evidence. The data retention policy is the normal schedule it overrides. E-discovery is finding and handing over the records later, and chain of custody tracks who handled each piece of evidence.",
+    "objectiveId": "4.8"
+  },
+  {
+    "id": "sy0701-d4-029",
+    "domain": "4.0",
+    "objective": "4.8 Explain appropriate incident response activities",
+    "stem": "Service is back after a breach. Leadership now wants to know exactly how the attacker got in, so the same gap can be closed for good. Which activity answers this?",
+    "choices": [
+      "Threat hunting",
+      "Tabletop exercise",
+      "Vulnerability scanning",
+      "Root cause analysis"
+    ],
+    "answer": "D",
+    "explanation": "Root cause analysis traces an incident back to the underlying reason it happened. Threat hunting looks for attackers who haven't been detected yet, a tabletop exercise rehearses a future incident, and vulnerability scanning lists known flaws without saying which one was used.",
+    "objectiveId": "4.8"
+  },
+  {
+    "id": "sy0701-d4-030",
+    "domain": "4.0",
+    "objective": "4.9 Given a scenario, use data sources to support an investigation",
+    "stem": "An analyst must find out exactly which files a compromised host sent to an outside server over an unencrypted connection. Which source gives the MOST detail?",
+    "choices": [
+      "IPS alert log",
+      "Firewall log",
+      "NetFlow data",
+      "Packet capture"
+    ],
+    "answer": "D",
+    "explanation": "A packet capture holds the full contents of the traffic, so the files can be rebuilt. A firewall log and NetFlow data show that a connection happened, and NetFlow adds how large it was. An IPS alert log shows only what matched a rule.",
+    "objectiveId": "4.9"
+  },
+  {
+    "id": "sy0701-d4-031",
+    "domain": "4.0",
+    "objective": "4.9 Given a scenario, use data sources to support an investigation",
+    "stem": "A user opened an attachment, and an unknown process started on her laptop. Which source would BEST show what launched the process and which files it touched?",
+    "choices": [
+      "Firewall logs",
+      "Web proxy logs",
+      "DNS query logs",
+      "Endpoint logs"
+    ],
+    "answer": "D",
+    "explanation": "Endpoint logs record processes, what started them and what they changed on that machine. Firewall, DNS and web proxy logs would show the network side, such as where the malware connected, but not what happened on the laptop.",
+    "objectiveId": "4.9"
   },
   {
     "id": "sy0701-d5-001",
     "domain": "5.0",
     "objective": "5.1 Summarize elements of effective security governance",
-    "stem": "What does security governance primarily ensure?",
+    "stem": "A company document says every laptop must use AES-256 full-disk encryption. It's mandatory, but it doesn't explain how to set it up. Which type of document is it?",
     "choices": [
-      "Hackers get admin rights",
-      "No policies exist",
-      "Security aligns with business objectives, roles, and accountability",
-      "All data is public by default"
+      "Procedure",
+      "Policy",
+      "Standard",
+      "Guideline"
     ],
     "answer": "C",
-    "explanation": "Governance sets direction, ownership, and oversight for the security program.",
+    "explanation": "A standard sets a specific, mandatory requirement. A policy is broader (\"we protect company data\"), a procedure gives the steps, and a guideline is a recommendation you may choose to follow.",
     "objectiveId": "5.1"
   },
   {
     "id": "sy0701-d5-002",
-    "domain": "2.0",
-    "objective": "2.3 Explain various types of vulnerabilities",
-    "stem": "Risk is commonly discussed as a function of which pair?",
+    "domain": "5.0",
+    "objective": "5.1 Summarize elements of effective security governance",
+    "stem": "A payroll firm handles employee salary data only as its client instructs. The client decides why and how the data is used. Which role does the payroll firm have?",
     "choices": [
-      "Brand color and font size",
-      "Number of mice in the office",
-      "Cable color standards only",
-      "Likelihood and impact of a threat exploiting a vulnerability against an asset"
+      "Data subject",
+      "Data owner",
+      "Data controller",
+      "Data processor"
     ],
     "answer": "D",
-    "explanation": "Risk ≈ likelihood × impact given threats, vulnerabilities, and assets.",
-    "objectiveId": "2.3"
+    "explanation": "A processor handles personal data on someone else's behalf. The client is the controller because it decides why and how the data is used. A data owner is the person accountable for a data set inside an organization, and the data subjects are the employees.",
+    "objectiveId": "5.1"
   },
   {
     "id": "sy0701-d5-003",
-    "domain": "2.0",
-    "objective": "2.3 Explain various types of vulnerabilities",
-    "stem": "Leadership documents that a low-impact legacy system will remain unpatched until replacement next quarter. What risk treatment is this?",
+    "domain": "5.0",
+    "objective": "5.1 Summarize elements of effective security governance",
+    "stem": "An IT administrator backs up the HR database and applies the access rules that the HR director sets. Which role does the administrator have?",
     "choices": [
-      "Acceptance of residual risk with accountability",
-      "Avoidance by shutting the business down",
-      "Transfer by ignoring laws",
-      "Elimination of all backups"
+      "Data custodian",
+      "Data controller",
+      "Data subject",
+      "Data owner"
     ],
     "answer": "A",
-    "explanation": "Acceptance is a deliberate decision to live with residual risk — ideally time-bounded and documented.",
-    "objectiveId": "2.3"
+    "explanation": "A custodian looks after data day to day: storage, backups and applying access rules. The HR director, who decides the rules, is the data owner. A controller is the organization that decides why personal data is processed, and a data subject is the person the data is about.",
+    "objectiveId": "5.1"
   },
   {
     "id": "sy0701-d5-004",
     "domain": "5.0",
-    "objective": "5.3 Explain the processes associated with third-party risk assessment and management",
-    "stem": "Why assess a SaaS vendor’s security before sending customer data?",
+    "objective": "5.1 Summarize elements of effective security governance",
+    "stem": "An employee wants to know whether he may run a side business on his work laptop. Which document should answer this?",
     "choices": [
-      "Vendors never create risk",
-      "Third parties extend your attack surface and can cause breaches",
-      "Contracts magically prevent all incidents forever",
-      "Audits are illegal"
+      "Nondisclosure agreement",
+      "Business continuity policy",
+      "Change management policy",
+      "Acceptable use policy"
     ],
-    "answer": "B",
-    "explanation": "Vendors can introduce significant third-party risk into your environment.",
-    "objectiveId": "5.3"
+    "answer": "D",
+    "explanation": "An acceptable use policy says what people may and may not do with company equipment. A nondisclosure agreement covers keeping information secret, change management covers modifying systems, and business continuity covers operating through a disruption.",
+    "objectiveId": "5.1"
   },
   {
     "id": "sy0701-d5-005",
     "domain": "5.0",
-    "objective": "5.4 Summarize elements of effective security compliance",
-    "stem": "PCI DSS primarily relates to protecting which type of data?",
+    "objective": "5.2 Explain elements of the risk management process",
+    "stem": "A $20,000 server would lose 25% of its value in a flood. A flood is expected once every 10 years. What is the annualized loss expectancy (ALE)?",
     "choices": [
-      "Food safety temperatures",
-      "Airport runway schedules",
-      "Payment card data",
-      "Printer toner levels"
+      "$50,000",
+      "$5,000",
+      "$500",
+      "$2,000"
     ],
     "answer": "C",
-    "explanation": "PCI DSS is the payment card industry data security standard.",
-    "objectiveId": "5.4"
+    "explanation": "Single loss expectancy is $20,000 x 25% = $5,000. Once in 10 years is an annual rate of 0.1, so the ALE is $5,000 x 0.1 = $500. $5,000 is the cost of one flood, $2,000 comes from skipping the 25%, and $50,000 comes from multiplying by 10 instead of 0.1.",
+    "objectiveId": "5.2"
   },
   {
     "id": "sy0701-d5-006",
     "domain": "5.0",
-    "objective": "5.5 Explain types and purposes of audits and assessments",
-    "stem": "An independent team tests whether access reviews actually occur quarterly as policy requires. What is this?",
+    "objective": "5.2 Explain elements of the risk management process",
+    "stem": "After an outage, a company can afford to lose at most 15 minutes of transactions. Which metric sets this limit?",
     "choices": [
-      "Replacing firewalls",
-      "Hacking competitors",
-      "Issuing malware",
-      "A control audit / assurance activity"
+      "MTBF",
+      "MTTR",
+      "RPO",
+      "RTO"
     ],
-    "answer": "D",
-    "explanation": "Audits evaluate whether controls operate as intended against policy/standards.",
-    "objectiveId": "5.5"
+    "answer": "C",
+    "explanation": "The recovery point objective (RPO) is how much data, measured in time, you can afford to lose. It drives how often you back up. The recovery time objective (RTO) is how long you can be down. MTTR is average repair time, and MTBF is average time between failures.",
+    "objectiveId": "5.2"
   },
   {
     "id": "sy0701-d5-007",
     "domain": "5.0",
-    "objective": "5.6 Given a scenario, implement security awareness practices",
-    "stem": "What is the main goal of security awareness training?",
+    "objective": "5.2 Explain elements of the risk management process",
+    "stem": "Management says the online store must be running again within two hours of any failure. Which metric did they just set?",
     "choices": [
-      "Teach secure behaviors and reduce successful social engineering",
-      "Disable MFA",
-      "Share passwords safely",
-      "Remove incident response"
+      "MTTR",
+      "RTO",
+      "RPO",
+      "MTBF"
     ],
-    "answer": "A",
-    "explanation": "Humans are a control — training improves phishing resistance and secure habits.",
-    "objectiveId": "5.6"
+    "answer": "B",
+    "explanation": "The recovery time objective (RTO) is the longest acceptable outage. The recovery point objective (RPO) is about lost data, not downtime. MTTR looks similar, but it's a measured average of past repairs, not a target. MTBF is average time between failures.",
+    "objectiveId": "5.2"
   },
   {
     "id": "sy0701-d5-008",
     "domain": "5.0",
     "objective": "5.2 Explain elements of the risk management process",
-    "stem": "A risk matrix rates issues High/Medium/Low without dollar loss estimates. What method is this?",
+    "stem": "A company cancels its plan to store customers' card numbers because the risk is too high. Which risk strategy is this?",
     "choices": [
-      "Purely quantitative with ALE only",
-      "Qualitative (or semi-quantitative) ranking",
-      "A cryptographic primitive",
-      "A SIEM parser"
+      "Avoid",
+      "Mitigate",
+      "Transfer",
+      "Accept"
     ],
-    "answer": "B",
-    "explanation": "Qualitative methods use categorical ratings rather than full financial models.",
+    "answer": "A",
+    "explanation": "To avoid a risk is to not do the risky thing at all. To mitigate would mean storing the numbers with more protection, to transfer would move the cost to someone else, such as an insurer, and to accept would mean going ahead as planned.",
     "objectiveId": "5.2"
   },
   {
     "id": "sy0701-d5-009",
-    "domain": "1.0",
-    "objective": "1.2 Summarize fundamental security concepts",
-    "stem": "How does a policy typically differ from a procedure?",
+    "domain": "5.0",
+    "objective": "5.2 Explain elements of the risk management process",
+    "stem": "A company tracks the percentage of servers missing critical patches. When the number climbs, leaders know risk is rising before anything goes wrong. What is this measure called?",
     "choices": [
-      "Policies list click-by-click steps; procedures set board intent",
-      "Policies are firewall rules",
-      "Policies state high-level requirements; procedures detail how to comply",
-      "Policies are packet captures"
+      "Single loss expectancy",
+      "Risk appetite",
+      "Risk threshold",
+      "Key risk indicator"
     ],
-    "answer": "C",
-    "explanation": "Policy = what/why at high level; procedure = how.",
-    "objectiveId": "1.2"
+    "answer": "D",
+    "explanation": "A key risk indicator is an early warning number. A risk threshold is the level at which you must act, and risk appetite is how much risk the company is willing to take. Single loss expectancy is the cost of one incident.",
+    "objectiveId": "5.2"
   },
   {
     "id": "sy0701-d5-010",
     "domain": "5.0",
     "objective": "5.3 Explain the processes associated with third-party risk assessment and management",
-    "stem": "A vendor SLA requires 24/7 breach notification within 24 hours. Why does that matter to security?",
+    "stem": "Two companies sign one agreement covering payment terms, liability and disputes for all future work. Each project then gets its own short document. What is the first agreement called?",
     "choices": [
-      "Lunch menus",
-      "Desktop wallpaper standards",
-      "Office plant watering",
-      "It sets measurable security/response expectations in the relationship"
+      "SOW",
+      "SLA",
+      "MOU",
+      "MSA"
     ],
     "answer": "D",
-    "explanation": "Security-relevant SLAs define uptime, response, and notification duties.",
+    "explanation": "A master service agreement (MSA) sets the overall terms once. Each project's document is a statement of work (SOW). An SLA sets measurable service levels, and an MOU records shared intentions and usually isn't binding.",
     "objectiveId": "5.3"
   },
   {
     "id": "sy0701-d5-011",
-    "domain": "2.0",
-    "objective": "2.5 Explain the purpose of mitigation techniques used to secure the enterprise",
-    "stem": "After MFA and EDR are deployed, some phishing risk remains. What is that remaining risk called?",
+    "domain": "5.0",
+    "objective": "5.3 Explain the processes associated with third-party risk assessment and management",
+    "stem": "A company wants the legal power to inspect a cloud vendor's security controls every year. What should it put in the contract?",
     "choices": [
-      "Residual risk after controls",
-      "Inherent risk before any controls",
-      "Risk that does not exist",
-      "Only physical risk"
+      "Right-to-audit clause",
+      "Service-level agreement",
+      "Memorandum of understanding",
+      "Nondisclosure agreement"
     ],
     "answer": "A",
-    "explanation": "Residual risk remains after mitigations.",
-    "objectiveId": "2.5"
+    "explanation": "A right-to-audit clause lets the customer, or someone it appoints, examine the vendor's controls. A service-level agreement promises performance, a nondisclosure agreement keeps information secret, and a memorandum of understanding is usually not binding.",
+    "objectiveId": "5.3"
   },
   {
     "id": "sy0701-d5-012",
     "domain": "5.0",
-    "objective": "5.4 Summarize elements of effective security compliance",
-    "stem": "Privacy regimes like GDPR emphasize which theme?",
+    "objective": "5.3 Explain the processes associated with third-party risk assessment and management",
+    "stem": "Before a penetration test, both sides agree in writing on testing hours, off-limits systems and whom to call if something breaks. Which document is this?",
     "choices": [
-      "Unlimited resale of personal data with no rules",
-      "Lawful basis, individual rights, and protection of personal data",
-      "Disabling encryption",
-      "Making all HR files public"
+      "Memorandum of agreement",
+      "Rules of engagement",
+      "Nondisclosure agreement",
+      "Service-level agreement"
     ],
     "answer": "B",
-    "explanation": "Privacy laws regulate personal data processing and individual rights.",
-    "objectiveId": "5.4"
+    "explanation": "Rules of engagement set the boundaries for a test so it stays safe and legal. A nondisclosure agreement protects what the testers learn, a service-level agreement sets performance targets, and a memorandum of agreement sets out how two parties will work together.",
+    "objectiveId": "5.3"
   },
   {
     "id": "sy0701-d5-013",
     "domain": "5.0",
-    "objective": "5.1 Summarize elements of effective security governance",
-    "stem": "What is the board/executive role in cybersecurity most accurately?",
+    "objective": "5.3 Explain the processes associated with third-party risk assessment and management",
+    "stem": "The manager choosing a new security vendor owns stock in one of the bidders. Which concern does this raise?",
     "choices": [
-      "Configure every firewall rule daily",
-      "Write every IDS signature",
-      "Set risk appetite and oversee program outcomes",
-      "Run Nessus personally each week"
+      "Conflict of interest",
+      "Supply chain compromise",
+      "Lack of due diligence",
+      "Vendor lock-in"
     ],
-    "answer": "C",
-    "explanation": "Leaders own governance and risk appetite; operators implement controls.",
-    "objectiveId": "5.1"
+    "answer": "A",
+    "explanation": "A conflict of interest exists when someone's personal gain could sway a decision. Vendor lock-in is being unable to switch suppliers easily, a supply chain compromise is an attack through a supplier, and lack of due diligence is failing to research a vendor.",
+    "objectiveId": "5.3"
   },
   {
     "id": "sy0701-d5-014",
     "domain": "5.0",
-    "objective": "5.6 Given a scenario, implement security awareness practices",
-    "stem": "How should phishing simulations be used ethically and effectively?",
+    "objective": "5.4 Summarize elements of effective security compliance",
+    "stem": "A former customer in France asks a company to delete all the personal data it holds about her. Which privacy right is she using?",
     "choices": [
-      "Punish randomly with no coaching",
-      "Disable email security",
-      "Replace the entire SOC",
-      "Measure resilience and follow with training/coaching"
+      "Right to be forgotten",
+      "Right to rectification",
+      "Right of access",
+      "Right to data portability"
     ],
-    "answer": "D",
-    "explanation": "Simulations + education improve the human control layer.",
-    "objectiveId": "5.6"
+    "answer": "A",
+    "explanation": "The right to be forgotten, also called the right to erasure, lets people ask for their data to be deleted. Access means getting a copy, portability means moving it to another service, and rectification means correcting mistakes.",
+    "objectiveId": "5.4"
   },
   {
     "id": "sy0701-d5-015",
     "domain": "5.0",
-    "objective": "5.2 Explain elements of the risk management process",
-    "stem": "What does a risk register typically track?",
+    "objective": "5.4 Summarize elements of effective security compliance",
+    "stem": "After repeated privacy violations, regulators bar a clinic from treating patients until it passes a review. Which consequence of noncompliance is this?",
     "choices": [
-      "Identified risks, owners, ratings, and treatments",
-      "Only employee birthdays",
-      "Cable colors",
-      "Mouse DPI"
+      "Regulatory fine",
+      "Reputational damage",
+      "Loss of license",
+      "Contractual impact"
     ],
-    "answer": "A",
-    "explanation": "Registers organize ongoing risk management work.",
-    "objectiveId": "5.2"
+    "answer": "C",
+    "explanation": "Losing permission to operate is loss of license. A fine costs money but lets the clinic stay open. Reputational damage is lost trust, and a contractual impact is a penalty under an agreement with a customer or partner.",
+    "objectiveId": "5.4"
   },
   {
     "id": "sy0701-d5-016",
     "domain": "5.0",
-    "objective": "5.3 Explain the processes associated with third-party risk assessment and management",
-    "stem": "Before onboarding a SaaS CRM, security reviews SOC 2 reports and security questionnaires. What is this?",
+    "objective": "5.4 Summarize elements of effective security compliance",
+    "stem": "A company keeps missing deadlines for customers' deletion requests because nobody knows every place customer data is stored. What should it create FIRST?",
     "choices": [
-      "Skipping review because the logo looks nice",
-      "Vendor security due diligence",
-      "Giving domain admin immediately",
-      "Disabling your own logging"
+      "An encryption standard",
+      "A retention schedule",
+      "A risk register",
+      "A data inventory"
     ],
-    "answer": "B",
-    "explanation": "Due diligence evaluates vendor security before trust/data sharing.",
-    "objectiveId": "5.3"
+    "answer": "D",
+    "explanation": "You can't delete data you can't find, so the first step is a record of what you hold and where. A retention schedule says how long to keep data, but it can't be applied to data you haven't located. An encryption standard and a risk register don't help you find it.",
+    "objectiveId": "5.4"
   },
   {
     "id": "sy0701-d5-017",
     "domain": "5.0",
     "objective": "5.5 Explain types and purposes of audits and assessments",
-    "stem": "What qualities should audit evidence have?",
+    "stem": "Penetration testers are given a normal user account and a network diagram, but no source code or admin rights. Which type of test is this?",
     "choices": [
-      "Altered to look perfect",
-      "Deleted after collection always",
-      "Sufficient, reliable, and relevant to the control tested",
-      "Posted publicly always"
+      "Passive reconnaissance",
+      "Known environment",
+      "Partially known environment",
+      "Unknown environment"
     ],
     "answer": "C",
-    "explanation": "Credible evidence supports audit conclusions.",
+    "explanation": "Testers with some inside information are doing a partially known environment test (once called gray box). A known environment means full details, and an unknown environment means none. Passive reconnaissance is a way of gathering information, not a type of test.",
     "objectiveId": "5.5"
   },
   {
     "id": "sy0701-d5-018",
-    "domain": "4.0",
-    "objective": "4.8 Explain appropriate incident response activities",
-    "stem": "After an incident, the team updates playbooks and MFA policy. What loop is this?",
+    "domain": "5.0",
+    "objective": "5.5 Explain types and purposes of audits and assessments",
+    "stem": "Before an authorized test, a tester studies the company's job postings, social media and domain registration records. He never touches its systems. Which activity is this?",
     "choices": [
-      "Nothing useful",
-      "Only marketing blogs",
-      "Password sharing",
-      "Lessons learned feeding control and process improvement"
+      "Social engineering",
+      "Vulnerability scanning",
+      "Passive reconnaissance",
+      "Active reconnaissance"
     ],
-    "answer": "D",
-    "explanation": "Post-incident improvement strengthens the program over time.",
-    "objectiveId": "4.8"
+    "answer": "C",
+    "explanation": "Passive reconnaissance uses public information, so the target can't notice it. Active reconnaissance and vulnerability scanning send traffic to the target's systems. Social engineering means manipulating people, and he hasn't contacted anyone.",
+    "objectiveId": "5.5"
   },
   {
     "id": "sy0701-d5-019",
     "domain": "5.0",
-    "objective": "5.2 Explain elements of the risk management process",
-    "stem": "Buying cyber insurance for certain residual financial impacts is an example of?",
+    "objective": "5.5 Explain types and purposes of audits and assessments",
+    "stem": "A customer will accept proof of a vendor's security only from someone with no stake in the result. Which should the vendor provide?",
     "choices": [
-      "Risk transfer (in part)",
-      "Risk avoidance by never operating",
-      "Deleting backups",
-      "Firing the CISO automatically"
+      "Internal compliance audit",
+      "Audit committee review",
+      "Third-party audit",
+      "Signed self-assessment"
     ],
-    "answer": "A",
-    "explanation": "Insurance can transfer some financial impact — it does not remove the need for controls.",
-    "objectiveId": "5.2"
+    "answer": "C",
+    "explanation": "An outside auditor has no stake in the outcome, so customers can rely on the result. An internal compliance audit, an audit committee review and a self-assessment are all useful, but they come from inside the vendor.",
+    "objectiveId": "5.5"
   },
   {
     "id": "sy0701-d5-020",
-    "domain": "1.0",
-    "objective": "1.1 Compare and contrast various types of security controls",
-    "stem": "A contract lets BITA request evidence of a processor’s security controls annually. What clause type helps third-party assurance?",
+    "domain": "5.0",
+    "objective": "5.6 Given a scenario, implement security awareness practices",
+    "stem": "An employee clicks a link in an email, enters her password, then realizes the page was fake. What should she do FIRST?",
     "choices": [
-      "A clause banning encryption",
-      "Right-to-audit / assurance clause",
-      "A clause requiring shared root passwords",
-      "A clause disabling logging"
+      "Run an antivirus scan herself",
+      "Delete the email and move on",
+      "Report it to the security team",
+      "Forward it to warn her coworkers"
+    ],
+    "answer": "C",
+    "explanation": "Reporting right away lets the security team reset the account, block the site and check who else was hit. Deleting the email destroys evidence, forwarding it can spread the link, and an antivirus scan won't help with a stolen password.",
+    "objectiveId": "5.6"
+  },
+  {
+    "id": "sy0701-d5-021",
+    "domain": "5.0",
+    "objective": "5.6 Given a scenario, implement security awareness practices",
+    "stem": "An employee emails a client list to the wrong person because autocomplete filled in a similar name. Which kind of behavior is this?",
+    "choices": [
+      "Risky",
+      "Unintentional",
+      "Malicious",
+      "Unexpected"
     ],
     "answer": "B",
-    "explanation": "Right-to-audit and assurance terms support ongoing vendor oversight.",
-    "objectiveId": "1.1"
+    "explanation": "She made an honest mistake, which is unintentional behavior. Risky behavior is a knowing shortcut, such as sharing a password. Unexpected behavior is out of pattern, such as a login at 3 a.m. Malicious means she meant to cause harm.",
+    "objectiveId": "5.6"
   }
 ]
