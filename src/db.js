@@ -38,12 +38,22 @@ function save() {
   fs.renameSync(tmp, dbPath);
 }
 
+const TIME_ZONE = 'America/Chicago';
+const dateFormat = new Intl.DateTimeFormat('en-US', {
+  timeZone: TIME_ZONE,
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+});
+
+/** Calendar date (YYYY-MM-DD) in Central time, so evening practice counts for that day. */
 function isoDate(d = new Date()) {
-  return d.toISOString().slice(0, 10);
+  const parts = Object.fromEntries(dateFormat.formatToParts(d).map((p) => [p.type, p.value]));
+  return `${parts.year}-${parts.month}-${parts.day}`;
 }
 
 function weekKey(d = new Date()) {
-  const date = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+  const date = new Date(`${isoDate(d)}T00:00:00Z`);
   const dayNum = date.getUTCDay() || 7;
   date.setUTCDate(date.getUTCDate() + 4 - dayNum);
   const yearStart = new Date(Date.UTC(date.getUTCFullYear(), 0, 1));
