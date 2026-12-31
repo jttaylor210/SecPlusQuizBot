@@ -25,7 +25,7 @@ function choiceLetter(index) {
   return String.fromCharCode(65 + index); // A, B, C, D
 }
 
-function buildQuestionEmbed(session, questionIndex) {
+function buildQuestionEmbed(session, questionIndex, { showTopic = false } = {}) {
   const q = session.questions[questionIndex];
   const embed = new EmbedBuilder()
     .setColor(0x1a5f4a)
@@ -35,15 +35,19 @@ function buildQuestionEmbed(session, questionIndex) {
         : `🛡️ Sec+ Practice Q${questionIndex + 1}/${session.questions.length}`
     )
     .setDescription(q.stem)
-    .addFields(
-      { name: 'Domain', value: domainLabel(q.domain), inline: true },
-      { name: 'Objective', value: q.objective || '—', inline: true },
-      {
-        name: 'Choices',
-        value: q.choices.map((c, i) => `**${choiceLetter(i)}.** ${c}`).join('\n'),
-      }
-    )
+    .addFields({
+      name: 'Choices',
+      value: q.choices.map((c, i) => `**${choiceLetter(i)}.** ${c}`).join('\n'),
+    })
     .setFooter({ text: DISCLAIMER });
+
+  // The objective often names the answer, so it stays hidden until the question is answered.
+  if (showTopic) {
+    embed.addFields(
+      { name: 'Domain', value: domainLabel(q.domain), inline: true },
+      { name: 'Objective', value: q.objective || '—', inline: true }
+    );
+  }
 
   return embed;
 }
@@ -189,7 +193,7 @@ async function handleAnswerInteraction(interaction, guild) {
 
     // Put the feedback button on THIS message so it is not buried in a second ephemeral
     await interaction.update({
-      embeds: [buildQuestionEmbed(session, qIndex), explainEmbed, summary],
+      embeds: [buildQuestionEmbed(session, qIndex, { showTopic: true }), explainEmbed, summary],
       components: [buildFeedbackButton(session.userId)],
     });
 
@@ -200,7 +204,7 @@ async function handleAnswerInteraction(interaction, guild) {
 
   // Disable buttons on the original message
   await interaction.update({
-    embeds: [buildQuestionEmbed(session, qIndex), explainEmbed],
+    embeds: [buildQuestionEmbed(session, qIndex, { showTopic: true }), explainEmbed],
     components: [buildAnswerButtons(sid, qIndex, true)],
   });
 
