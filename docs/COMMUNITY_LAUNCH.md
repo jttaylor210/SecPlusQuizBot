@@ -34,8 +34,8 @@ Edit **`.env` only** (never commit):
 
 ```bash
 GUILD_ID=<BITA_SERVER_ID>          # right-click BITA server → Copy Server ID
-STUDY_CHANNEL=#secplus-study
-WINS_CHANNEL=#wins
+STUDY_CHANNEL="#secplus-study"
+WINS_CHANNEL="#wins"
 # DISCORD_TOKEN / DISCORD_CLIENT_ID stay the same bot unless you created a new app
 ```
 

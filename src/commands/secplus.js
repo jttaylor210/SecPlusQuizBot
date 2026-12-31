@@ -447,9 +447,18 @@ async function handleWeakspots(interaction) {
 
 async function handleDuelButton(interaction) {
   const id = interaction.customId;
+  const { getDuel } = require('../db');
 
   if (id.startsWith('dueldecline:')) {
     const duelId = id.split(':')[1];
+    const duel = getDuel(Number(duelId));
+    if (duel && ![duel.challenger_id, duel.opponent_id].includes(interaction.user.id)) {
+      await interaction.reply({
+        content: 'Only the two players can decline this duel.',
+        ephemeral: true,
+      });
+      return true;
+    }
     await interaction.update({
       content: `Duel #${duelId} declined.`,
       embeds: [],
@@ -469,7 +478,6 @@ async function handleDuelButton(interaction) {
       return true;
     }
 
-    const { getDuel } = require('../db');
     const duel = getDuel(Number(duelId));
     if (!duel || duel.status !== 'active') {
       await interaction.reply({ content: 'This duel is no longer available.', ephemeral: true });
